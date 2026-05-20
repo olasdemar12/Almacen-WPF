@@ -18,55 +18,65 @@ namespace Almacen_Sistema.Services.Data.Movements.TransactionHistory
     {
         public async Task<List<TransactionHistoryModel>> SelectAllTransaction()
         {
-            SqliteConnection? connection = null;
-            List<TransactionHistoryModel>? transactions = new List<TransactionHistoryModel>();
+            List<TransactionHistoryModel> transactions = new();
+
             try
             {
-                connection = DatabaseManager.Instance.CreateConnection();
-                await connection.OpenAsync();
+                await using SqliteConnection connection = DatabaseManager.Instance.CreateConnection();
+                await connection.OpenAsync().ConfigureAwait(false);
 
-                using SqliteCommand command = connection.CreateCommand();
+                await using SqliteCommand command = connection.CreateCommand();
+
                 command.CommandText = @"
-SELECT t.IdMovement,t.IdProduct,t.RegisterDate,t.TypeMovement,p.ProductName,t.Quantity,t.notes,t.Confirmed 
-FROM TransactionHistory as t INNER JOIN Products as p ON p.IdProduct = t.IdProduct
+SELECT 
+    t.IdMovement,
+    t.IdProduct,
+    t.RegisterDate,
+    t.TypeMovement,
+    p.ProductName,
+    t.Quantity,
+    t.Notes,
+    t.Confirmed
+FROM TransactionHistory AS t
+INNER JOIN Products AS p 
+    ON p.IdProduct = t.IdProduct;
 ";
-                using SqliteDataReader reader = await command.ExecuteReaderAsync();
 
-                while (reader.Read())
+                await using SqliteDataReader reader = await command.ExecuteReaderAsync().ConfigureAwait(false);
+
+                while (await reader.ReadAsync().ConfigureAwait(false))
                 {
-                    var date = DateTime.ParseExact(
+                    DateTime date = DateTime.ParseExact(
                         reader.GetString(2),
                         "dd-MM-yyyy HH:mm:ss",
                         CultureInfo.InvariantCulture
                     );
 
+                    TypeMovementTransaction typeMovement = Enum.Parse<TypeMovementTransaction>(
+                        reader.GetString(3)
+                    );
+
+                    string notes = reader.IsDBNull(6)
+                        ? string.Empty
+                        : reader.GetString(6);
+
                     transactions.Add(new TransactionHistoryModel(
                         reader.GetInt32(0),
                         reader.GetInt32(1),
                         date,
-                        Enum.Parse<TypeMovementTransaction>(reader.GetString(3)),
+                        typeMovement,
                         reader.GetString(4),
                         reader.GetDecimal(5),
-                        reader.GetString(6),
+                        notes,
                         reader.GetBoolean(7)
                     ));
                 }
 
-                await reader.CloseAsync();
                 return transactions;
             }
-            catch (Exception ex)
+            catch
             {
-                MessageBox.Show(ex.Message, "Ocurio un Error al consultar los registros de Transacciones", MessageBoxButton.OK, MessageBoxImage.Error);
-                return transactions;
-            }
-            finally
-            {
-                if (connection != null)
-                {
-
-                    await connection.CloseAsync();
-                }
+                throw;
             }
         }
         public async Task<bool> InsertTransactionRepository(TransactionHistoryModel transaction)

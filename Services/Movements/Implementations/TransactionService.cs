@@ -29,7 +29,10 @@ namespace Almacen_Sistema.Services.Movements.Implementations
 
         public async Task<List<TransactionHistory>> GetAllTransactionAsync()
         {
-            var transactions = await _transactionRepository.SelectAllTransaction();
+            var transactions = await Task.Run(async () =>
+            {
+                return await _transactionRepository.SelectAllTransaction();
+            });
             if (transactions == null)
             {
                 return new List<TransactionHistory>();

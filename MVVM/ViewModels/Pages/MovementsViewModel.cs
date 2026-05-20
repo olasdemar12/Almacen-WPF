@@ -3,6 +3,7 @@ using Almacen_Sistema.Composition.EventsDefinitions.Movements;
 using Almacen_Sistema.MVVM.Models.Movements;
 using Almacen_Sistema.Services.Movements.Contracts;
 using Almacen_Sistema.Services.Movements.General;
+using Almacen_Sistema.Services.Movements.Implementations;
 using Almacen_Sistema.Services.Product.Contracts;
 using Almacen_Sistema.UI.Dialogs.Movement;
 using Almacen_Sistema.UI.Forms.Movements.Entry;
@@ -207,12 +208,26 @@ namespace Almacen_Sistema.MVVM.ViewModels.Pages
 
         public async Task LoadMovementDates()
         {
-            await Task.Yield();
+
             IsBusy = true;
-            TransactionHistoryItems = new ObservableCollection<TransactionHistory>(await _movementService.TransactionService.GetAllTransactionAsync());
+            await Task.Yield();
+            var transactions = await Task.Run(async () =>
+            {
+                return await _movementService.TransactionService.GetAllTransactionAsync();
+            });
+            var collection = await Task.Run(() =>
+            {
+                return new ObservableCollection<TransactionHistory>(transactions);
+            });
+
+            TransactionHistoryItems = collection;
+
             TransactionHistoryViewItems = CollectionViewSource.GetDefaultView(TransactionHistoryItems);
-            ConfigureView();
-            TransactionHistoryViewItems.Refresh();
+
+            using (TransactionHistoryViewItems.DeferRefresh())
+            {
+                ConfigureView();
+            }
             IsBusy = false;
         }
 

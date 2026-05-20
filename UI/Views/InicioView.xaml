@@ -287,7 +287,7 @@
                             <TextBlock Text="No hay movimientos registrados" FontSize="26" 
                                            Foreground="#1c4d8d" Margin="0,10,0,0"
                                            FontWeight="Bold" HorizontalAlignment="Center"/>
-                            <TextBlock Text="Presiona el botón de salida o entrada para crear un nuevo movimiento"
+                            <TextBlock Text="Registre movimientos para generar una grafica visible."
                                            FontSize="16" Foreground="#1c4d8d"
                                            Margin="0,10,0,0"
                                            FontWeight="Normal" HorizontalAlignment="Center"/>

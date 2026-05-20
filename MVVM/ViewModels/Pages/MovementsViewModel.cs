@@ -178,12 +178,25 @@ namespace Almacen_Sistema.MVVM.ViewModels.Pages
         }
         private void ConfigureView()
         {
+            if (TransactionHistoryViewItems == null)
+                return;
+
             TransactionHistoryViewItems.SortDescriptions.Clear();
 
+            TransactionHistoryViewItems.SortDescriptions.Add(
+                new SortDescription(
+                    nameof(TransactionHistory.Confirmed),
+                    ListSortDirection.Ascending
+                )
+            );
 
             TransactionHistoryViewItems.SortDescriptions.Add(
-                new SortDescription(nameof(TransactionHistory.Confirmed), ListSortDirection.Ascending)
+                new SortDescription(
+                    nameof(TransactionHistory.RegisterDate),
+                    ListSortDirection.Descending
+                )
             );
+
             TransactionHistoryViewItems.Filter = FilterMovements;
         }
         private async Task ApplySearchAsync(CancellationTokenSource cts)
@@ -211,16 +224,13 @@ namespace Almacen_Sistema.MVVM.ViewModels.Pages
 
             IsBusy = true;
             await Task.Yield();
+
             var transactions = await Task.Run(async () =>
             {
                 return await _movementService.TransactionService.GetAllTransactionAsync();
             });
-            var collection = await Task.Run(() =>
-            {
-                return new ObservableCollection<TransactionHistory>(transactions);
-            });
 
-            TransactionHistoryItems = collection;
+            TransactionHistoryItems = new ObservableCollection<TransactionHistory>(transactions);
 
             TransactionHistoryViewItems = CollectionViewSource.GetDefaultView(TransactionHistoryItems);
 

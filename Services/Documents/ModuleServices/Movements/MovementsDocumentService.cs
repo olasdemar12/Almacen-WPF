@@ -58,7 +58,6 @@ namespace Almacen_Sistema.Services.Documents.ModuleServices.Movements
         {
             if (!filePath.EndsWith(".pdf", StringComparison.OrdinalIgnoreCase))
                 filePath += ".pdf";
-
             try
             {
                 using var fs = new FileStream(filePath, FileMode.Create, FileAccess.Write, FileShare.None);

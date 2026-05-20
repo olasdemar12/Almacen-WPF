@@ -35,7 +35,8 @@ namespace Almacen_Sistema.MVVM.ViewModels.Pages.Home
         private int CountStocksLow(List<InventoryRow> inventories)
         {
             int lowStocks = 0;
-            if(inventories == null)
+            InventoryItems = inventories;
+            if (inventories == null)
                 return lowStocks;
             foreach(var lows in inventories)
             {

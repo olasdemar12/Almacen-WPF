@@ -1,4 +1,5 @@
 ﻿using Almacen_Sistema.BaseDirectory;
+using Almacen_Sistema.MVVM.Models.Home;
 using Almacen_Sistema.MVVM.Models.Movements;
 using Almacen_Sistema.Services.Inventory;
 using Microsoft.Data.Sqlite;
@@ -13,7 +14,7 @@ using System.Windows;
 using TransactionHistoryModel = Almacen_Sistema.MVVM.Models.Movements.TransactionHistory;
 namespace Almacen_Sistema.Services.Data.Movements.TransactionHistory
 {
-    public class TransactionRepository : ITransactionRepository, IProductTransactionInformationService
+    public class TransactionRepository : ITransactionRepository, IProductTransactionInformationService,IHomeMovementsService
     {
         public async Task<List<TransactionHistoryModel>> SelectAllTransaction()
         {
@@ -167,6 +168,73 @@ WHERE IdMovement = $IdMovement
             {
                 if (connection != null)
                 {
+                    await connection.CloseAsync();
+                }
+            }
+        }
+
+        public async Task<List<RowMovementsGrafic>?> GetRowMovementsGrafic()
+        {
+            List<RowMovementsGrafic> movements = new();
+            string query = @"
+        SELECT
+            substr(RegisterDate, 7, 4) || '-' ||
+            substr(RegisterDate, 4, 2) || '-' ||
+            substr(RegisterDate, 1, 2) AS RegisterDate,
+
+            COUNT(CASE WHEN TypeMovement = 'Entrada' THEN 1 END) AS Tickets,
+
+            COUNT(CASE WHEN TypeMovement = 'Salida' THEN 1 END) AS Outputs
+
+        FROM TransactionHistory
+        WHERE Confirmed = 1
+          AND TypeMovement IN ('Entrada', 'Salida')
+
+        GROUP BY
+            substr(RegisterDate, 7, 4) || '-' ||
+            substr(RegisterDate, 4, 2) || '-' ||
+            substr(RegisterDate, 1, 2)
+
+        ORDER BY RegisterDate DESC;
+    ";
+            SqliteConnection? connection = null;
+            try
+            {
+                connection = DatabaseManager.Instance.CreateConnection();
+                await connection.OpenAsync();
+
+                using SqliteCommand command = connection.CreateCommand();
+                command.CommandText = query;
+                using SqliteDataReader reader = await command.ExecuteReaderAsync();
+
+                while (reader.Read())
+                {
+                    var date = DateTime.ParseExact(
+                        reader.GetString(0),
+                        "yyyy-MM-dd",
+                        CultureInfo.InvariantCulture
+                    );
+
+                    movements.Add(new RowMovementsGrafic(
+                        date,
+                        reader.GetInt32(1),
+                        reader.GetInt32(2)
+                    ));
+                }
+
+                await reader.CloseAsync();
+                return movements;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Ocurio un Error al consultar los registros de Transacciones", MessageBoxButton.OK, MessageBoxImage.Error);
+                return movements;
+            }
+            finally
+            {
+                if (connection != null)
+                {
+
                     await connection.CloseAsync();
                 }
             }

@@ -25,11 +25,14 @@ namespace Almacen_Sistema.UI.Views
         public InvetarioView()
         {
             InitializeComponent();
+            this.Loaded -= OnLoaded;
             this.Loaded += OnLoaded;
         }
 
         private async void OnLoaded(object sender, RoutedEventArgs e)
         {
+            await Task.Yield();
+            await Task.Delay(App.GetTime());
             var viewModel = new InventoryViewModel();
             this.DataContext = viewModel;
             await viewModel.LoadInventoryItems();

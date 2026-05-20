@@ -24,11 +24,14 @@ namespace Almacen_Sistema.UI.Views
         public DocumentosView()
         {
             InitializeComponent();
+            this.Loaded -= OnLoaded;
             this.Loaded += OnLoaded;
         }
 
         private async void OnLoaded(object sender, RoutedEventArgs e)
         {
+            await Task.Yield();
+            await Task.Delay(App.GetTime());
             var vm = new DocumentsViewModel();
             this.DataContext = vm;
             await vm.LoadingInformationModule();

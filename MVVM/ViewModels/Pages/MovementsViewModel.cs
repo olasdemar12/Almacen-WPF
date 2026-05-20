@@ -207,6 +207,7 @@ namespace Almacen_Sistema.MVVM.ViewModels.Pages
 
         public async Task LoadMovementDates()
         {
+            await Task.Yield();
             IsBusy = true;
             TransactionHistoryItems = new ObservableCollection<TransactionHistory>(await _movementService.TransactionService.GetAllTransactionAsync());
             TransactionHistoryViewItems = CollectionViewSource.GetDefaultView(TransactionHistoryItems);

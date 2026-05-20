@@ -27,13 +27,19 @@ namespace Almacen_Sistema.MVVM.ViewModels.Window
         private object _contentPage;
 
         private UserAccess userAccess;
+        private Action productActon;
+        private Action movementAction;
+        private Action documentAction;
 
         public StockMasterViewModel(UserAccess accessEnabled)
         {
             this.userAccess = accessEnabled;
+             productActon = new Action(() => OnSelectedMenuItemChanged(MenuItems[1]));
+             movementAction = new Action(() => OnSelectedMenuItemChanged(MenuItems[2]));
+             documentAction = new Action(() => OnSelectedMenuItemChanged(MenuItems[4]));
             MenuItems = new ObservableCollection<MenuNavItem>
         {
-                new MenuNavItem("Inicio",PackIconKind.Home, new InicioView()),
+                new MenuNavItem("Inicio",PackIconKind.Home, new InicioView(productActon,movementAction,documentAction)),
                 new MenuNavItem("Productos",PackIconKind.PackageVariant,new ProductosView()),
                 new MenuNavItem("Movimientos",PackIconKind.SwapHorizontal, new MovimientosView()),
                 new MenuNavItem("Inventario",PackIconKind.Warehouse,new InvetarioView()),
@@ -51,10 +57,11 @@ namespace Almacen_Sistema.MVVM.ViewModels.Window
             if (value != null)
             {
                 TitlePage = value.Title;
+                SelectedMenuItem = value;
                 switch (TitlePage)
                 {
                     case "Inicio":
-                        ContentPage = Activator.CreateInstance(typeof(InicioView));
+                        ContentPage = Activator.CreateInstance(typeof(InicioView),this.productActon,this.movementAction,this.documentAction);
                         break;
                     case "Productos":
                         ContentPage = Activator.CreateInstance(typeof(ProductosView));

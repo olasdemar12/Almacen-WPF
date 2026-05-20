@@ -10,6 +10,11 @@ namespace Almacen_Sistema
     /// </summary>
     public partial class App : Application
     {
+        public const int TimeLoad = 200;
+        public static int GetTime()
+        {
+            return TimeLoad;
+        }
         protected override void OnStartup(StartupEventArgs e)
         {
             QuestPDF.Settings.License = LicenseType.Community;

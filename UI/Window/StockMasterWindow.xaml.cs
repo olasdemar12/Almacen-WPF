@@ -1,4 +1,5 @@
-﻿using Almacen_Sistema.MVVM.ViewModels.Window;
+﻿using Almacen_Sistema.MVVM.Models.Login;
+using Almacen_Sistema.MVVM.ViewModels.Window;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -20,10 +21,10 @@ namespace Almacen_Sistema.UI.Window
     /// </summary>
     public partial class StockMasterWindow : System.Windows.Window
     {
-        public StockMasterWindow()
+        public StockMasterWindow(UserAccess accessEnabled)
         {
             InitializeComponent();
-            var vm = new StockMasterViewModel();
+            var vm = new StockMasterViewModel(accessEnabled);
             this.DataContext = vm;
         }
     }

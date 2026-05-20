@@ -3,6 +3,7 @@ using Almacen_Sistema.MVVM.Models.Movements.CurrentStocks;
 using Microsoft.Data.Sqlite;
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -52,9 +53,52 @@ VALUES ($IdProduct,$RegisterDate,$AmountReceived,$Notes)
             }
         }
 
-        public Task<List<TicketsModel>?> SelectAllTickets()
+        public async Task<List<TicketsModel>?> SelectAllTickets()
         {
-            throw new NotImplementedException();
+            SqliteConnection? connection = null;
+            List<TicketsModel>? tickets = new List<TicketsModel>();
+            try
+            {
+                connection = DatabaseManager.Instance.CreateConnection();
+                await connection.OpenAsync();
+
+                using SqliteCommand command = connection.CreateCommand();
+                command.CommandText = @"SELECT * FROM Outputs";
+                using SqliteDataReader reader = await command.ExecuteReaderAsync();
+
+                while (reader.Read())
+                {
+                    var date = DateTime.ParseExact(
+                        reader.GetString(2),
+                        "yyyy-MM-dd HH:mm:ss.fffffff",
+                        CultureInfo.InvariantCulture
+                    );
+
+                    tickets.Add(new TicketsModel(
+                        reader.GetInt32(0),
+                        reader.GetInt32(1),
+                        date,
+                        reader.GetDecimal(3),
+                        reader.GetString(4)
+                    ));
+                }
+
+                await reader.CloseAsync();
+                return tickets;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Ocurio un Error al consultar los registros de Transacciones - Entradas", MessageBoxButton.OK, MessageBoxImage.Error);
+                return tickets;
+            }
+            finally
+            {
+                if (connection != null)
+                {
+
+                    await connection.CloseAsync();
+                }
+            }
         }
 
         public Task<TicketsModel?> SelectTicketByIdAsync(int id)

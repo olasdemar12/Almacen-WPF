@@ -1,7 +1,9 @@
 ﻿using Almacen_Sistema.BaseDirectory;
+using Almacen_Sistema.MVVM.Models.Movements;
 using Microsoft.Data.Sqlite;
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -52,9 +54,52 @@ VALUES ($IdProduct, $RegisterDate, $AmountWithDrawn, $Notes)
             }
         }
 
-        public Task<List<OutputsModel>?> SelectAllOutputs()
+        public async Task<List<OutputsModel>?> SelectAllOutputs()
         {
-            throw new NotImplementedException();
+            SqliteConnection? connection = null;
+            List<OutputsModel>? outputs = new List<OutputsModel>();
+            try
+            {
+                connection = DatabaseManager.Instance.CreateConnection();
+                await connection.OpenAsync();
+
+                using SqliteCommand command = connection.CreateCommand();
+                command.CommandText = @"SELECT * FROM Outputs";
+                using SqliteDataReader reader = await command.ExecuteReaderAsync();
+
+                while (reader.Read())
+                {
+                    var date = DateTime.ParseExact(
+                        reader.GetString(2),
+                        "yyyy-MM-dd HH:mm:ss.fffffff",
+                        CultureInfo.InvariantCulture
+                    );
+
+                    outputs.Add(new OutputsModel(
+                        reader.GetInt32(0),
+                        reader.GetInt32(1),
+                        date,
+                        reader.GetDecimal(3),
+                        reader.GetString(4)
+                    ));
+                }
+
+                await reader.CloseAsync();
+                return outputs;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Ocurio un Error al consultar los registros de Transacciones - Salidas", MessageBoxButton.OK, MessageBoxImage.Error);
+                return outputs;
+            }
+            finally
+            {
+                if (connection != null)
+                {
+
+                    await connection.CloseAsync();
+                }
+            }
         }
 
         public Task<OutputsModel?> SelectOutputByIdAsync(int idOutput)

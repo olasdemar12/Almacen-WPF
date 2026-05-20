@@ -4,12 +4,278 @@
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
       xmlns:local="clr-namespace:Almacen_Sistema.UI.Views"
+      xmlns:controls="clr-namespace:StockMasterControls"
+      xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
       mc:Ignorable="d" 
       d:DesignHeight="450" d:DesignWidth="800"
       Title="InicioView">
-
     <Grid>
-        <TextBlock Text="Modulo de Inicio" FontSize="34"
-                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+
+        <Grid.RowDefinitions>
+
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="*"/>
+
+        </Grid.RowDefinitions>
+
+        <!--Visualizadores de Informacion:-->
+        <Grid Margin="10" >
+
+            <Grid.ColumnDefinitions>
+
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+
+            </Grid.ColumnDefinitions>
+
+            <!--Total Productos-->
+            <Border Grid.Column="0" Style="{StaticResource BorderEffectShawdow}"
+                HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
+                Margin="10,10,5,0">
+
+                <Grid>
+
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Border Grid.Column="0" Background="#4988c4" CornerRadius="5" Margin="10">
+
+                        <materialDesign:PackIcon Kind="PackageVariantClosed" Width="70" Height="70"
+                                             Foreground="#1c4d8d"/>
+
+                    </Border>
+
+                    <StackPanel Grid.Column="1">
+
+                        <TextBlock Text="Total de Productos" FontSize="25" Margin="5,5,0,0" 
+                               Foreground="Black" FontFamily="Segoe UI" FontWeight="SemiBold"
+                               HorizontalAlignment="Left" VerticalAlignment="Center"/>
+
+                        <TextBlock Grid.Row="1" Grid.Column="1" Text="1,250" FontSize="28" Margin="5,0,0,0"
+                               Foreground="#1c4d8d" FontFamily="Segoe UI"
+                               FontWeight="SemiBold" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+
+                    </StackPanel>
+
+                </Grid>
+
+            </Border>
+
+            <!--Valor Actual del Inventario-->
+            <Border Grid.Column="1" Style="{StaticResource BorderEffectShawdow}"
+                    HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
+                    Margin="5,10,5,0">
+
+                <Grid>
+
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Border Grid.Column="0" Background="#4988c4" CornerRadius="5" Margin="10">
+
+                        <materialDesign:PackIcon Kind="Cash" Width="70" Height="70"
+                                     Foreground="#1c4d8d"/>
+
+                    </Border>
+
+                    <StackPanel Grid.Column="1">
+
+                        <TextBlock Text="Valor del Inventario" FontSize="25" Margin="5,5,0,0" 
+                       Foreground="Black" FontFamily="Segoe UI" FontWeight="SemiBold"
+                       HorizontalAlignment="Left" VerticalAlignment="Center"/>
+
+                        <TextBlock Grid.Row="1" Grid.Column="1" Text="$ 45,000.00" FontSize="28" Margin="5,0,0,0"
+                       Foreground="#1c4d8d" FontFamily="Segoe UI"
+                       FontWeight="SemiBold" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+
+                    </StackPanel>
+
+                </Grid>
+
+            </Border>
+
+            <!--Stocks Bajos-->
+            <Border Grid.Column="2" Style="{StaticResource BorderEffectShawdow}"
+                    HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
+                    Background="#1c4d8d"
+                    Margin="5,10,10,0">
+
+                <Grid>
+
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Border Grid.Column="0" Background="#4988c4" CornerRadius="5" Margin="10"
+                            Width="70" Height="70">
+
+                        <materialDesign:PackIcon Kind="Alert" Width="65" Height="65" HorizontalAlignment="Center"
+                                                 VerticalAlignment="Center" Foreground="White"/>
+
+                    </Border>
+
+                    <StackPanel Grid.Column="1">
+
+                        <TextBlock Text="Valor del Inventario" FontSize="25" Margin="5,5,0,0" 
+                       Foreground="White" FontFamily="Segoe UI" FontWeight="SemiBold"
+                       HorizontalAlignment="Left" VerticalAlignment="Center"/>
+
+                        <TextBlock Grid.Row="1" Grid.Column="1" Text="12" FontSize="28" Margin="5,0,0,0"
+                       Foreground="White" FontFamily="Segoe UI"
+                       FontWeight="SemiBold" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+
+                    </StackPanel>
+
+                </Grid>
+
+            </Border>
+
+        </Grid>
+
+        <!--Acciones y visualizaciones estadisticas-->
+        <Grid Grid.Row="1">
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!--Informacion: Movimientos Recientes-->
+            <Border Grid.Column="0" Style="{StaticResource BorderEffectShawdow}"
+                HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
+                Margin="10,5,10,15">
+
+                <StackPanel>
+
+                    <!--Titulo: Movimientos Recientes-->
+                    <TextBlock Text="Movimientos Recientes" FontSize="30" Margin="20,5,0,0"
+                       Foreground="Black" FontFamily="Segoe UI"
+                       FontWeight="SemiBold"/>
+
+
+                </StackPanel>
+                
+            </Border>
+
+            <!--Acciones: Acciones Rapidas-->
+            <Border Grid.Column="1" Style="{StaticResource BorderEffectShawdow}"
+                HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
+                Margin="10,5,10,15">
+
+                <Grid>
+
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <!--Titulo: Accesos Rapidos:-->
+                    <TextBlock Grid.Row="0" Text="Accesos Rápidos" FontSize="30" Margin="20,5,0,0"
+                       Foreground="Black" FontFamily="Segoe UI"
+                       FontWeight="SemiBold"/>
+
+                    <!--Contenedor de botones para acciones rapidas-->
+                    <Grid Grid.Row="1">
+
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <Button Grid.Column="0" Grid.Row="0" Background="White" materialDesign:ButtonAssist.CornerRadius="5"
+                                Width="auto" Height="auto" Margin="20"
+                                BorderBrush="White">
+
+                            <StackPanel>
+
+                                <materialDesign:PackIcon Kind="ShoppingOutline" Foreground="#1c4d8d" Margin="50,20,50,5"
+                                                         Width="auto" Height="auto"
+                                                         HorizontalAlignment="Center" VerticalAlignment="Top"/>
+
+                                <TextBlock Grid.Row="0" Text="Nuevo Producto" FontSize="22"
+                                           Foreground="#212121" FontFamily="Calibri"
+                                           FontWeight="SemiBold"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
+
+                            </StackPanel>
+                            
+                        </Button>
+
+                        <Button Grid.Column="1" Grid.Row="0" Background="White" materialDesign:ButtonAssist.CornerRadius="5"
+                                Width="auto" Height="auto" Margin="20"
+                                BorderBrush="White">
+
+                            <StackPanel>
+
+                                <materialDesign:PackIcon Kind="ExitToApp" Foreground="#1c4d8d" Margin="50,20,50,5"
+                                                         Width="auto" Height="auto"
+                                                         HorizontalAlignment="Center" VerticalAlignment="Top"/>
+
+                                <TextBlock Grid.Row="0" Text="Registrar Entrada" FontSize="22"
+                                           Foreground="#212121" FontFamily="Calibri"
+                                           FontWeight="SemiBold"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
+
+                            </StackPanel>
+
+                        </Button>
+
+                        <Button Grid.Column="0" Grid.Row="1" Background="White" materialDesign:ButtonAssist.CornerRadius="5"
+                                Width="auto" Height="auto" Margin="20,20,20,30"
+                                BorderBrush="White">
+
+                            <StackPanel>
+
+                                <materialDesign:PackIcon Kind="PackageCheck" Foreground="#1c4d8d" Margin="50,20,50,5"
+                                                         Width="auto" Height="auto"
+                                                         HorizontalAlignment="Center" VerticalAlignment="Top"/>
+
+                                <TextBlock Grid.Row="0" Text="Registrar Salida" FontSize="22"
+                                           Foreground="#212121" FontFamily="Calibri"
+                                           FontWeight="SemiBold"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
+
+                            </StackPanel>
+
+                        </Button>
+
+                        <Button Grid.Column="1" Grid.Row="1" Background="White" materialDesign:ButtonAssist.CornerRadius="5"
+                                Width="auto" Height="auto" Margin="20,20,20,30"
+                                BorderBrush="White">
+
+                            <StackPanel>
+
+                                <materialDesign:PackIcon Kind="FileSign" Foreground="#1c4d8d" Margin="50,20,50,5"
+                                                         Width="auto" Height="auto"
+                                                         HorizontalAlignment="Center" VerticalAlignment="Top"/>
+
+                                <TextBlock Grid.Row="0" Text="Generar Reportes" FontSize="22"
+                                           Foreground="#212121" FontFamily="Calibri"
+                                           FontWeight="SemiBold"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
+
+                            </StackPanel>
+
+                        </Button>
+
+                    </Grid>
+
+                </Grid>
+
+            </Border>
+
+        </Grid>
+
     </Grid>
 </Page>

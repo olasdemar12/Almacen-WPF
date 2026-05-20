@@ -1,4 +1,5 @@
-﻿using Almacen_Sistema.Services.Login.Contracts;
+﻿using Almacen_Sistema.MVVM.Models.Login;
+using Almacen_Sistema.Services.Login.Contracts;
 using Almacen_Sistema.Services.Login.Implementations;
 using Almacen_Sistema.UI.Dialogs.Login;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -34,7 +35,7 @@ namespace Almacen_Sistema.MVVM.ViewModels.Login
         [MaxLength(40, ErrorMessage = "Maximo 40 caracteres")]
         private string _passworduser;
 
-        public Action CloseLogin { get; set; }
+        public Action<UserAccess> CloseLogin { get; set; }
 
         [ObservableProperty]
         private bool _isBusy;
@@ -55,7 +56,7 @@ namespace Almacen_Sistema.MVVM.ViewModels.Login
             var result = await _authenticationService.CredentialValidation(Username, Passworduser);
             if (result != null)
             {
-                CloseLogin?.Invoke();
+                CloseLogin?.Invoke(result);
             }
             else
             {

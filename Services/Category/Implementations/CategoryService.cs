@@ -25,6 +25,12 @@ namespace Almacen_Sistema.Services.Category.Implementations
         {
             this._categoryRepository = categoryRepository;
         }
+
+        public CategoryService()
+        {
+            _categoryRepository = new CategoryRepository();
+        }
+
         private readonly ICategoryRepository _categoryRepository;
 
         public async Task<List<CategoryModel>> GetAllCategorys()

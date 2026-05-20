@@ -6,8 +6,9 @@
       xmlns:local="clr-namespace:Almacen_Sistema.UI.Views"
       xmlns:controls="clr-namespace:StockMasterControls"
       xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
-      mc:Ignorable="d" 
-      d:DesignHeight="450" d:DesignWidth="800"
+      xmlns:vm="clr-namespace:Almacen_Sistema.MVVM.ViewModels.Pages.Configuration"
+      d:DataContext="{d:DesignInstance Type=vm:ConfigurationViewModel,IsDesignTimeCreatable=False}"
+      mc:Ignorable="d"
       Title="ConfiguracionView">
     <Grid>
         <StackPanel>
@@ -60,7 +61,8 @@
                         <controls:IconTextButtonControl Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2"
                                                         Icon="FileDownloadOutline" Text="Exportar CSV"
                                                         Height="50"
-                                                        ColorButton="#1c4d8d" Margin="5,0,5,5"/>
+                                                        ColorButton="#1c4d8d" Margin="5,0,5,5"
+                                                        Command="{Binding GenereteCSVProductsCommand}"/>
 
                     </Grid>
                     
@@ -93,7 +95,8 @@
                         <controls:IconTextButtonControl Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2"
                                                         Icon="FileDownloadOutline" Text="Exportar CSV"
                                                         Height="50"
-                                                        ColorButton="#1c4d8d" Margin="5,0,5,5"/>
+                                                        ColorButton="#1c4d8d" Margin="5,0,5,5"
+                                                        Command="{Binding GenereteCSVMovementsCommand}"/>
 
                     </Grid>
 
@@ -126,7 +129,8 @@
                         <controls:IconTextButtonControl Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2"
                                                         Icon="FileDownloadOutline" Text="Exportar CSV"
                                                         Height="50"
-                                                        ColorButton="#1c4d8d" Margin="5,0,5,5"/>
+                                                        ColorButton="#1c4d8d" Margin="5,0,5,5"
+                                                        Command="{Binding GenereteCSVInventoryCommand}"/>
 
                     </Grid>
 
@@ -139,6 +143,7 @@
                        Foreground="#1c4d8d" FontFamily="Segoe UI"
                        FontWeight="SemiBold"
                        HorizontalAlignment="Left" VerticalAlignment="Center"/>
+            
             <!--Panel para gestionar usuarios y seguridad-->
             <Grid>
 
@@ -182,7 +187,8 @@
                         <controls:IconTextButtonControl Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2"
                                                         Icon="Settings" Text="Gestionar Cuenta"
                                                         Height="50" Padding="0"
-                                                        ColorButton="#1c4d8d" Margin="5,0,5,5"/>
+                                                        ColorButton="#1c4d8d" Margin="5,0,5,5"
+                                                        Command="{Binding ManageAccountCommand}"/>
 
                     </Grid>
 
@@ -222,7 +228,8 @@
                         <controls:IconTextButtonControl Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2"
                                                         Icon="Add" Text="Agregar Usuario"
                                                         Height="50" Padding="0"
-                                                        ColorButton="#1c4d8d" Margin="5,0,5,5"/>
+                                                        ColorButton="#1c4d8d" Margin="5,0,5,5"
+                                                        Command="{Binding NewAccountCommand}"/>
 
                     </Grid>
 

@@ -1,4 +1,5 @@
 ﻿using Almacen_Sistema.BaseDirectory;
+using Almacen_Sistema.Services.Configuration.FileCSVGenerate;
 using Almacen_Sistema.Services.Documents.ModuleServices.Products;
 using Microsoft.Data.Sqlite;
 using MVVM.Models.Category;
@@ -14,7 +15,7 @@ using CategoryModel = MVVM.Models.Category.Category;
 using ProductModel = MVVM.Models.Product.Product;
 namespace Almacen_Sistema.Services.Data.ProductDate
 {
-    public class ProductRepository : IProductRepository, IProductRowsServiceList
+    public class ProductRepository : IProductRepository, IProductRowsServiceList, IProductDocumentCSV
     {
         public List<ProductModel> GetAllProductsAsync()
         {
@@ -223,6 +224,35 @@ LEFT JOIN Categorys AS C
             return products;
         }
 
+        List<ProductModel> IProductDocumentCSV.GetAllProductsAsync()
+        {
+            List<ProductModel> products = new List<ProductModel>();
+
+            using SqliteConnection connection = DatabaseManager.Instance.CreateConnection();
+            connection.Open();
+
+            using SqliteCommand command = connection.CreateCommand();
+            command.CommandText = @"SELECT * FROM Products";
+
+            using SqliteDataReader reader = command.ExecuteReader();
+
+            while (reader.Read())
+            {
+                products.Add(new ProductModel()
+                {
+                    IdProduct = reader.GetInt32(0),
+                    ProductName = reader.GetString(1),
+                    BarCode = reader.GetString(2),
+                    SaleType = reader.GetString(3),
+                    PurchasePrice = reader.GetDecimal(4),
+                    SalePrice = reader.GetDecimal(5),
+                    IdCategory = reader.IsDBNull(6) ? 0 : reader.GetInt32(6),
+                    Active = reader.GetInt32(7)
+                });
+            }
+
+            return products;
+        }
 
 
         //Validar nombre y codigo de barras

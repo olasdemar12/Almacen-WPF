@@ -24,6 +24,8 @@ namespace Almacen_Sistema.MVVM.ViewModels.Pages.Inventory
             InventoryItemsView = CollectionViewSource.GetDefaultView(InventoryItems);
             Categories = await _categoryRepository.GetAllCategory();
             Categories.Add(new Category(0, "Sin Asignar", 0));
+            // UI-06: Categories is a plain property, populated after DataContext is set.
+            OnPropertyChanged(nameof(Categories));
             InventoryItemsView.Filter = FilterStocksInventory;
             InventoryItemsView.Refresh();
             IsBusy = false;

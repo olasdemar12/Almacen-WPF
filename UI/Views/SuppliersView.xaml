@@ -1,41 +1,108 @@
-<Page x:Class="Almacen_Sistema.UI.Views.SuppliersView"
- xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
- xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
- <Grid Margin="20">
-  <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
-  <StackPanel Margin="0,0,0,12">
-   <TextBlock Text="Catálogo de proveedores" FontSize="24" FontWeight="SemiBold"/>
-   <TextBlock Text="Registra proveedores y relaciona los productos que suministran." TextWrapping="Wrap" Margin="0,5,0,0"/>
-  </StackPanel>
-  <Grid Grid.Row="1">
-   <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="12"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-   <Grid>
-    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
-    <StackPanel Margin="0,0,0,8"><TextBlock Text="Buscar por nombre, contacto o teléfono"/><TextBox Text="{Binding Search, UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,0"/></StackPanel>
-    <DataGrid Grid.Row="1" ItemsSource="{Binding Suppliers}" SelectedItem="{Binding SelectedSupplier, Mode=TwoWay}" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single" CanUserAddRows="False">
-     <DataGrid.Columns><DataGridTextColumn Header="Proveedor" Binding="{Binding SupplierName}" Width="*"/><DataGridTextColumn Header="Teléfono" Binding="{Binding Phone}" Width="Auto"/><DataGridCheckBoxColumn Header="Activo" Binding="{Binding Active}" Width="Auto"/></DataGrid.Columns>
-    </DataGrid>
-    <WrapPanel Grid.Row="2" Margin="0,8,0,0"><Button Content="Nuevo proveedor" Command="{Binding NewSupplierCommand}" Margin="0,0,8,0"/><Button Content="Actualizar lista" Command="{Binding RefreshCommand}"/></WrapPanel>
-   </Grid>
-   <ScrollViewer Grid.Column="2" VerticalScrollBarVisibility="Auto">
-    <StackPanel Margin="5,0,8,5">
-     <TextBlock Text="Ficha del proveedor" FontSize="17" FontWeight="SemiBold"/>
-     <TextBlock Text="Nombre *" Margin="0,8,0,2"/><TextBox Text="{Binding SupplierName, UpdateSourceTrigger=PropertyChanged}" MaxLength="150"/>
-     <TextBlock Text="Contacto" Margin="0,8,0,2"/><TextBox Text="{Binding ContactName, UpdateSourceTrigger=PropertyChanged}"/>
-     <TextBlock Text="Teléfono" Margin="0,8,0,2"/><TextBox Text="{Binding Phone, UpdateSourceTrigger=PropertyChanged}"/>
-     <TextBlock Text="Observaciones" Margin="0,8,0,2"/><TextBox Text="{Binding Notes, UpdateSourceTrigger=PropertyChanged}" TextWrapping="Wrap" AcceptsReturn="True" MinHeight="46"/>
-     <CheckBox Content="Proveedor activo" IsChecked="{Binding Active}" Margin="0,10,0,5"/>
-     <Button Content="Guardar proveedor" Command="{Binding SaveCommand}" HorizontalAlignment="Left" Margin="0,4,0,12"/>
-     <Separator/>
-     <TextBlock Text="Productos suministrados" FontSize="17" FontWeight="SemiBold" Margin="0,12,0,5"/>
-     <TextBlock Text="Selecciona un producto del catálogo existente." TextWrapping="Wrap"/>
-     <ComboBox ItemsSource="{Binding AvailableProducts}" SelectedItem="{Binding SelectedAvailableProduct}" DisplayMemberPath="ProductName" Margin="0,5,0,5"/>
-     <Button Content="Asociar producto" Command="{Binding LinkCommand}" HorizontalAlignment="Left" Margin="0,0,0,8"/>
-     <ListBox ItemsSource="{Binding LinkedProducts}" SelectedItem="{Binding SelectedLinkedProduct}" DisplayMemberPath="ProductName" MinHeight="75" MaxHeight="140"/>
-     <Button Content="Retirar asociación" Command="{Binding UnlinkCommand}" HorizontalAlignment="Left" Margin="0,8,0,0"/>
-    </StackPanel>
-   </ScrollViewer>
-  </Grid>
-  <TextBlock Grid.Row="2" Text="{Binding Status}" TextWrapping="Wrap" FontWeight="SemiBold" Margin="0,12,0,0"/>
- </Grid>
+<Page xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:md="http://materialdesigninxaml.net/winfx/xaml/themes" xmlns:controls="clr-namespace:StockMasterControls" x:Class="Almacen_Sistema.UI.Views.SuppliersView">
+    <Grid Background="{DynamicResource SM.Brush.Canvas}" Margin="0">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="12">
+            <StackPanel>
+                <TextBlock Style="{StaticResource SM.Text.Section}" Text="Catálogo de proveedores"/>
+                <TextBlock Style="{StaticResource SM.Text.Caption}" Text="Administra proveedores y los productos que suministran." Margin="0,4,0,12"/>
+                <Grid x:Name="CatalogLayout" SizeChanged="CatalogLayout_SizeChanged">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition x:Name="ListColumn" Width="*"/>
+                        <ColumnDefinition x:Name="GapColumn" Width="0"/>
+                        <ColumnDefinition x:Name="EditorColumn" Width="0"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition x:Name="GapRow" Height="12"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <Border x:Name="SupplierListCard" Style="{StaticResource SM.Panel.Card}" VerticalAlignment="Top">
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource SM.Text.Subsection}" Text="Proveedores registrados"/>
+                            <TextBlock Style="{StaticResource SM.Text.Label}" Text="Buscar por nombre, contacto o teléfono" Margin="0,12,0,4"/>
+                            <TextBox Style="{StaticResource SM.Input.TextBox}" Text="{Binding Search, UpdateSourceTrigger=PropertyChanged}" md:HintAssist.Hint="Filtrar proveedores" AutomationProperties.Name="Filtrar proveedores"/>
+                            <Grid Height="300" Margin="0,12,0,12">
+                                <DataGrid x:Name="SuppliersGrid" Style="{StaticResource SM.Table.Default}" ItemsSource="{Binding Suppliers}" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single" CanUserAddRows="False" CanUserDeleteRows="False" HeadersVisibility="Column" EnableRowVirtualization="True" ScrollViewer.HorizontalScrollBarVisibility="Auto" SelectedItem="{Binding SelectedSupplier, Mode=TwoWay}">
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn Header="Proveedor" Binding="{Binding SupplierName}" Width="2*" MinWidth="115"/>
+                                        <DataGridTextColumn Header="Teléfono" Binding="{Binding Phone}" Width="*" MinWidth="95"/>
+                                        <DataGridCheckBoxColumn Header="Activo" Binding="{Binding Active}" Width="72"/>
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                                <Border Background="{DynamicResource SM.Brush.Surface}" IsHitTestVisible="False" Margin="1,41,1,1">
+                                    <Border.Style>
+                                        <Style TargetType="Border">
+                                            <Setter Property="Visibility" Value="Collapsed"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding HasItems, ElementName=SuppliersGrid}" Value="False">
+                                                    <Setter Property="Visibility" Value="Visible"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Border.Style>
+                                    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Margin="12">
+                                        <TextBlock Style="{StaticResource SM.Text.Subsection}" Text="Sin proveedores para mostrar" TextAlignment="Center"/>
+                                        <TextBlock Style="{StaticResource SM.Text.Caption}" Text="Crea un proveedor o modifica la búsqueda." TextAlignment="Center" Margin="0,6,0,0"/>
+                                    </StackPanel>
+                                </Border>
+                            </Grid>
+                            <WrapPanel>
+                                <Button Style="{StaticResource SM.Button.Primary}" Content="Nuevo proveedor" Command="{Binding NewSupplierCommand}" Margin="0,0,8,6"/>
+                                <Button Style="{StaticResource SM.Button.Secondary}" Content="Actualizar lista" Command="{Binding RefreshCommand}" Margin="0,0,0,6"/>
+                            </WrapPanel>
+                        </StackPanel>
+                    </Border>
+                    <StackPanel x:Name="SupplierEditor" Grid.Row="2" Grid.Column="0">
+                        <Border Style="{StaticResource SM.Panel.Card}" Margin="0,0,0,12">
+                            <StackPanel>
+                                <TextBlock Style="{StaticResource SM.Text.Subsection}" Text="Ficha del proveedor"/>
+                                <TextBlock Style="{StaticResource SM.Text.Caption}" Text="Selecciona un registro o crea uno nuevo." Margin="0,4,0,0"/>
+                                <TextBlock Style="{StaticResource SM.Text.Label}" Text="Nombre *" Margin="0,10,0,4"/>
+                                <TextBox Style="{StaticResource SM.Input.TextBox}" Text="{Binding SupplierName, UpdateSourceTrigger=PropertyChanged}" MaxLength="150" AutomationProperties.Name="Nombre *"/>
+                                <TextBlock Style="{StaticResource SM.Text.Label}" Text="Contacto" Margin="0,10,0,4"/>
+                                <TextBox Style="{StaticResource SM.Input.TextBox}" Text="{Binding ContactName, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="Contacto"/>
+                                <TextBlock Style="{StaticResource SM.Text.Label}" Text="Teléfono" Margin="0,10,0,4"/>
+                                <TextBox Style="{StaticResource SM.Input.TextBox}" Text="{Binding Phone, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="Teléfono"/>
+                                <TextBlock Style="{StaticResource SM.Text.Label}" Text="Observaciones" Margin="0,10,0,4"/>
+                                <TextBox Style="{StaticResource SM.Input.TextArea}" Text="{Binding Notes, UpdateSourceTrigger=PropertyChanged}" AcceptsReturn="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" AutomationProperties.Name="Observaciones"/>
+                                <CheckBox Style="{StaticResource SM.Input.CheckBox}" Content="Proveedor activo" IsChecked="{Binding Active}" Margin="0,12,0,8"/>
+                                <Button Style="{StaticResource SM.Button.Primary}" Content="Guardar proveedor" Command="{Binding SaveCommand}" HorizontalAlignment="Left"/>
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource SM.Panel.Card}">
+                            <StackPanel>
+                                <TextBlock Style="{StaticResource SM.Text.Subsection}" Text="Productos suministrados"/>
+                                <TextBlock Style="{StaticResource SM.Text.Caption}" Text="Guarda o selecciona un proveedor antes de asociar productos." Margin="0,4,0,10"/>
+                                <TextBlock Style="{StaticResource SM.Text.Label}" Text="Producto disponible" Margin="0,0,0,4"/>
+                                <ComboBox Style="{StaticResource SM.Input.ComboBox}" ItemsSource="{Binding AvailableProducts}" SelectedItem="{Binding SelectedAvailableProduct}" DisplayMemberPath="ProductName" AutomationProperties.Name="Producto disponible"/>
+                                <Button Style="{StaticResource SM.Button.Secondary}" Content="Asociar producto" Command="{Binding LinkCommand}" HorizontalAlignment="Left" Margin="0,8,0,12"/>
+                                <TextBlock Style="{StaticResource SM.Text.Label}" Text="Productos asociados" Margin="0,0,0,4"/>
+                                <ListBox ItemsSource="{Binding LinkedProducts}" SelectedItem="{Binding SelectedLinkedProduct}" DisplayMemberPath="ProductName" Height="120" BorderBrush="{DynamicResource SM.Brush.Divider}" BorderThickness="1" AutomationProperties.Name="Productos asociados"/>
+                                <Button Style="{StaticResource SM.Button.Secondary}" Content="Retirar asociación" Command="{Binding UnlinkCommand}" HorizontalAlignment="Left" Margin="0,8,0,0"/>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </Grid>
+            </StackPanel>
+        </ScrollViewer>
+        <Border Grid.Row="1" Background="{DynamicResource SM.Brush.Surface}" BorderBrush="{DynamicResource SM.Brush.Divider}" BorderThickness="0,1,0,0" Padding="12,8">
+            <Border.Style>
+                <Style TargetType="Border">
+                    <Setter Property="Visibility" Value="Visible"/>
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding Status}" Value="">
+                            <Setter Property="Visibility" Value="Collapsed"/>
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding Status}" Value="{x:Null}">
+                            <Setter Property="Visibility" Value="Collapsed"/>
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Border.Style>
+            <TextBlock Style="{StaticResource SM.Text.Body}" Text="{Binding Status}" AutomationProperties.LiveSetting="Polite"/>
+        </Border>
+    </Grid>
 </Page>

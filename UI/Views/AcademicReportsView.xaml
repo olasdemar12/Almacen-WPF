@@ -1,0 +1,21 @@
+<Page x:Class="Almacen_Sistema.UI.Views.AcademicReportsView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Reportes académicos">
+ <Grid Margin="16">
+  <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+  <StackPanel Margin="0,0,0,12"><TextBlock Text="Reportes de almacén" FontSize="24" FontWeight="SemiBold"/><TextBlock Text="Consultas de existencias, operaciones confirmadas y caducidades. No modifican el inventario." TextWrapping="Wrap"/></StackPanel>
+  <WrapPanel Grid.Row="1" Margin="0,0,0,8">
+   <StackPanel Width="220" Margin="0,0,12,8"><TextBlock Text="Tipo de reporte"/><ComboBox ItemsSource="{Binding Reports}" SelectedItem="{Binding SelectedReport,Mode=TwoWay}"/></StackPanel>
+   <StackPanel Width="180" Margin="0,0,12,8"><TextBlock Text="Buscar producto, folio, proveedor..."/><TextBox Text="{Binding Search,UpdateSourceTrigger=PropertyChanged}"/></StackPanel>
+   <StackPanel Width="135" Margin="0,0,12,8" IsEnabled="{Binding UsesPeriod}"><TextBlock Text="Desde (inclusive)"/><DatePicker SelectedDate="{Binding StartDate,Mode=TwoWay}"/></StackPanel>
+   <StackPanel Width="135" Margin="0,0,12,8" IsEnabled="{Binding UsesPeriod}"><TextBlock Text="Hasta (inclusive)"/><DatePicker SelectedDate="{Binding EndDate,Mode=TwoWay}"/></StackPanel>
+   <StackPanel Width="130" Margin="0,0,12,8" IsEnabled="{Binding UsesKind}"><TextBlock Text="Tipo de movimiento"/><ComboBox ItemsSource="{Binding MovementKinds}" SelectedItem="{Binding SelectedKind,Mode=TwoWay}"/></StackPanel>
+   <StackPanel Width="85" Margin="0,0,12,8" IsEnabled="{Binding UsesDays}"><TextBlock Text="Días de aviso"/><TextBox Text="{Binding AlertDays,UpdateSourceTrigger=PropertyChanged}"/></StackPanel>
+   <CheckBox Content="Incluir inactivos" IsChecked="{Binding IncludeInactive}" IsEnabled="{Binding UsesInactive}" VerticalAlignment="Center" Margin="0,0,12,8"/>
+  </WrapPanel>
+  <DockPanel Grid.Row="2" Margin="0,0,0,8" LastChildFill="True">
+   <WrapPanel DockPanel.Dock="Right"><Button Content="Generar" Command="{Binding GenerateCommand}" Margin="4,0"/><Button Content="Limpiar filtros" Command="{Binding ClearCommand}" Margin="4,0"/><Button Content="Exportar CSV" Command="{Binding ExportCommand}" IsEnabled="{Binding CanExport}" Margin="4,0"/></WrapPanel>
+   <TextBlock Text="{Binding Summary}" FontWeight="SemiBold" TextWrapping="Wrap" VerticalAlignment="Center"/>
+  </DockPanel>
+  <DataGrid Grid.Row="3" ItemsSource="{Binding Rows}" AutoGenerateColumns="True" IsReadOnly="True" CanUserAddRows="False" CanUserDeleteRows="False" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto"/>
+  <TextBlock Grid.Row="4" Text="{Binding Status}" TextWrapping="Wrap" Margin="0,10,0,0"/>
+ </Grid>
+</Page>

@@ -25,10 +25,10 @@ namespace Almacen_Sistema.Services.Data.Login
 
                 using SqliteCommand command = connection.CreateCommand();
                 command.CommandText = @"
-SELECT * FROM UserAccess 
-WHERE UserCredencial = $user 
-AND PasswordUser = $password;
-";
+        SELECT * FROM UserAccess 
+        WHERE UserCredencial = $user 
+        AND PasswordUser = $password;
+        ";
                 command.Parameters.AddWithValue("$user", username.Trim());
                 command.Parameters.AddWithValue("$password", password.Trim());
 

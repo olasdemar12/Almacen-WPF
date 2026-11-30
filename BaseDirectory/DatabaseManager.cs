@@ -20,9 +20,17 @@ namespace Almacen_Sistema.BaseDirectory
         private DatabaseManager()
         {
             string projectPath = GetProjectPath();
-            string databasePath = Path.Combine(projectPath, "StockMaster.db");
+            string databasePath = Path.Combine(
+                projectPath,
+                "StockMaster.academic.db"
+            );
 
-            _connectionString = $"Data Source={databasePath};";
+            _connectionString = new SqliteConnectionStringBuilder
+            {
+                DataSource = databasePath,
+                Mode = SqliteOpenMode.ReadWrite,
+                ForeignKeys = true
+            }.ToString();
         }
 
         public SqliteConnection CreateConnection()

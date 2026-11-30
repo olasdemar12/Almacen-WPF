@@ -44,7 +44,8 @@ namespace Almacen_Sistema.MVVM.ViewModels.Window
                 new MenuNavItem("Movimientos",PackIconKind.SwapHorizontal, new MovimientosView()),
                 new MenuNavItem("Inventario",PackIconKind.Warehouse,new InvetarioView()),
                 new MenuNavItem("Documentos",PackIconKind.FileDocumentOutline,new DocumentosView()),
-                new MenuNavItem("Configuración",PackIconKind.Settings,new ConfiguracionView(accessEnabled))
+                new MenuNavItem("Configuración",PackIconKind.Settings,new ConfiguracionView(accessEnabled)),
+                new MenuNavItem("Proveedores",PackIconKind.PackageVariant,new SuppliersView())
         };
 
 
@@ -78,6 +79,11 @@ namespace Almacen_Sistema.MVVM.ViewModels.Window
                     case "Configuración":
 
                         ContentPage = Activator.CreateInstance(typeof(ConfiguracionView),this.userAccess);
+                        break;
+                    case "Proveedores":
+                        ContentPage = Activator.CreateInstance(
+                            typeof(SuppliersView)
+                        );
                         break;
                 }
             }

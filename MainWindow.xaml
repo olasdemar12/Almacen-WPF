@@ -202,6 +202,11 @@
 
                     </Button>
 
+                    <Button Content="¿Olvidaste tu contraseña?"
+        Click="RecoverPassword_Click"
+        Margin="30,5,30,10"
+        Height="36"/>
+
                 </StackPanel>
             </Grid>
         </Grid>

@@ -51,5 +51,12 @@ secrets.json
 *.sqlite
 *.sqlite3
 
+# Archivos temporales de SQLite
+*.db-wal
+*.db-shm
+*.db-journal
+*.db.tmp
+*.db.*.tmp
+
 # Si en algún momento quieren subir una BD de ejemplo, pueden permitir solo una:
 # !data/seed.db

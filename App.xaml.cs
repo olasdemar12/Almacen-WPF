@@ -1,26 +1,18 @@
-﻿using QuestPDF.Infrastructure;
-using System.Configuration;
-using System.Data;
+using QuestPDF.Infrastructure;
+using Almacen_Sistema.Services.Security;
 using System.Windows;
 
-namespace Almacen_Sistema
+namespace Almacen_Sistema;
+
+public partial class App : Application
 {
-    /// <summary>
-    /// Interaction logic for App.xaml
-    /// </summary>
-    public partial class App : Application
+    public const int TimeLoad=200;
+    public static int GetTime()=>TimeLoad;
+    protected override void OnStartup(StartupEventArgs e)
     {
-        public const int TimeLoad = 200;
-        public static int GetTime()
-        {
-            return TimeLoad;
-        }
-        protected override void OnStartup(StartupEventArgs e)
-        {
-            QuestPDF.Settings.License = LicenseType.Community;
-
-            base.OnStartup(e);
-        }
+        QuestPDF.Settings.License=LicenseType.Community;
+        try { AccountSecurityService.Initialize(); }
+        catch(Exception ex) { MessageBox.Show("No se pudo preparar la seguridad de la base de datos.\n"+ex.Message,"Stock Master",MessageBoxButton.OK,MessageBoxImage.Error); Shutdown(-1); return; }
+        base.OnStartup(e);
     }
-
 }

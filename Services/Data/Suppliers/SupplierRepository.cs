@@ -9,18 +9,34 @@ public sealed class SupplierRepository : ISupplierRepository
     private static SqliteConnection Open()
     {
         var connection = DatabaseManager.Instance.CreateConnection();
+
         try
         {
             connection.Open();
+
             using var command = connection.CreateCommand();
+
             command.CommandText = "PRAGMA foreign_keys = ON;";
             command.ExecuteNonQuery();
+
             command.CommandText = "PRAGMA user_version;";
-            if (Convert.ToInt32(command.ExecuteScalar()) != 1)
-                throw new InvalidOperationException("Se requiere la migración académica 001 (user_version=1).");
+
+            int version = Convert.ToInt32(command.ExecuteScalar());
+
+            if (version is not (1 or 2))
+            {
+                throw new InvalidOperationException(
+                    $"Versión de base de datos no compatible: {version}."
+                );
+            }
+
             return connection;
         }
-        catch { connection.Dispose(); throw; }
+        catch
+        {
+            connection.Dispose();
+            throw;
+        }
     }
 
     public List<Supplier> GetSuppliers()

@@ -1,42 +1,352 @@
-<Page x:Class="Almacen_Sistema.UI.Views.OrdersView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Pedidos">
+<Page xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" x:Class="Almacen_Sistema.UI.Views.OrdersView" Title="Pedidos y conciliación de recepciones" Background="{DynamicResource SM.Brush.Canvas}">
     <Page.Resources>
-        <Style TargetType="Button"><Setter Property="Margin" Value="4"/><Setter Property="Padding" Value="12,5"/><Setter Property="MinHeight" Value="32"/></Style>
-        <Style TargetType="TextBox"><Setter Property="Margin" Value="4"/><Setter Property="MinHeight" Value="30"/></Style>
-        <Style TargetType="ComboBox"><Setter Property="Margin" Value="4"/><Setter Property="MinHeight" Value="30"/></Style>
-        <Style TargetType="DataGrid"><Setter Property="IsReadOnly" Value="True"/><Setter Property="CanUserAddRows" Value="False"/><Setter Property="AutoGenerateColumns" Value="False"/><Setter Property="SelectionMode" Value="Single"/><Setter Property="HeadersVisibility" Value="Column"/><Setter Property="Margin" Value="4"/><Setter Property="GridLinesVisibility" Value="Horizontal"/></Style>
+        <Style x:Key="UI08.StateBadge" TargetType="Border" BasedOn="{StaticResource SM.Status.Container}">
+            <Setter Property="Background" Value="{DynamicResource SM.Brush.Canvas}"/>
+            <Setter Property="Margin" Value="4,2"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding State}" Value="Pendiente">
+                    <Setter Property="Background" Value="{DynamicResource SM.Brush.WarningSurface}"/>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding State}" Value="Parcial">
+                    <Setter Property="Background" Value="{DynamicResource SM.Brush.InfoSurface}"/>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding State}" Value="Completo">
+                    <Setter Property="Background" Value="{DynamicResource SM.Brush.SuccessSurface}"/>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding State}" Value="Con excedente">
+                    <Setter Property="Background" Value="{DynamicResource SM.Brush.WarningSurface}"/>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding State}" Value="Con excedente y pendientes">
+                    <Setter Property="Background" Value="{DynamicResource SM.Brush.WarningSurface}"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="UI08.StateText" TargetType="TextBlock" BasedOn="{StaticResource SM.Status.Text}">
+            <Setter Property="Foreground" Value="{DynamicResource SM.Brush.Muted}"/>
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding State}" Value="Pendiente">
+                    <Setter Property="Foreground" Value="{DynamicResource SM.Brush.WarningText}"/>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding State}" Value="Parcial">
+                    <Setter Property="Foreground" Value="{DynamicResource SM.Brush.InfoText}"/>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding State}" Value="Completo">
+                    <Setter Property="Foreground" Value="{DynamicResource SM.Brush.SuccessText}"/>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding State}" Value="Con excedente">
+                    <Setter Property="Foreground" Value="{DynamicResource SM.Brush.WarningText}"/>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding State}" Value="Con excedente y pendientes">
+                    <Setter Property="Foreground" Value="{DynamicResource SM.Brush.WarningText}"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
     </Page.Resources>
-    <Grid Margin="18">
-        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
-        <StackPanel><TextBlock Text="Pedidos y conciliación de recepciones" FontSize="24" FontWeight="SemiBold" Foreground="#17334F"/><TextBlock Text="Un proveedor por pedido. Solo las recepciones para almacén aumentan existencias." TextWrapping="Wrap" Margin="0,5,0,10"/></StackPanel>
-        <TabControl Grid.Row="1">
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <StackPanel Margin="0,0,0,10">
+            <TextBlock Text="Pedidos y conciliación de recepciones" Style="{StaticResource SM.Text.Section}"/>
+            <TextBlock Text="Un proveedor por pedido. Solo las recepciones para almacén aumentan existencias." Style="{StaticResource SM.Text.Caption}" Margin="0,4,0,0"/>
+        </StackPanel>
+        <TabControl Grid.Row="1" Background="{DynamicResource SM.Brush.Canvas}" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch">
             <TabItem Header="Nuevo pedido">
-                <ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Margin="8">
-                    <TextBlock Text="Proveedor activo"/><ComboBox x:Name="CreateSupplier" DisplayMemberPath="Name" SelectionChanged="CreateSupplierChanged"/>
-                    <TextBlock Text="Producto asociado"/><ComboBox x:Name="CreateProduct" DisplayMemberPath="Name"/>
-                    <WrapPanel><StackPanel Width="190"><TextBlock Text="Destino"/><ComboBox x:Name="CreateDestination" SelectedIndex="0"><ComboBoxItem Content="Almacen"/><ComboBoxItem Content="Piso"/></ComboBox></StackPanel><StackPanel Width="180"><TextBlock Text="Cantidad solicitada"/><TextBox x:Name="CreateQuantity"/></StackPanel><Button Content="Agregar renglón" Click="AddOrderLine" VerticalAlignment="Bottom"/></WrapPanel>
-                    <DataGrid x:Name="OrderDraftGrid" Height="200"><DataGrid.Columns><DataGridTextColumn Header="Producto" Binding="{Binding Product}" Width="*"/><DataGridTextColumn Header="Unidad" Binding="{Binding Unit}"/><DataGridTextColumn Header="Destino" Binding="{Binding Destination}"/><DataGridTextColumn Header="Solicitado" Binding="{Binding Quantity}"/></DataGrid.Columns></DataGrid>
-                    <Button Content="Quitar renglón seleccionado" Click="RemoveOrderLine" HorizontalAlignment="Left"/>
-                    <TextBlock Text="Observaciones del pedido"/><TextBox x:Name="OrderNotes" TextWrapping="Wrap" AcceptsReturn="True" Height="60"/>
-                    <Button Content="Confirmar pedido (no cambia inventario)" Click="SaveOrder" HorizontalAlignment="Left"/>
-                </StackPanel></ScrollViewer>
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                    <StackPanel Margin="0,10,4,0">
+                        <Border Style="{StaticResource SM.Panel.Card}" Margin="0,0,0,12">
+                            <StackPanel>
+                                <TextBlock Text="1. Datos del pedido" Style="{StaticResource SM.Text.Subsection}" Margin="0,0,0,8"/>
+                                <Border Background="{DynamicResource SM.Brush.InfoSurface}" CornerRadius="6" Padding="10" Margin="0,0,0,10">
+                                    <TextBlock Text="Un proveedor por pedido. El pedido confirmado no modifica existencias." Style="{StaticResource SM.Text.Body}" Foreground="{DynamicResource SM.Brush.InfoText}"/>
+                                </Border>
+                                <StackPanel Margin="0,0,0,10">
+                                    <TextBlock Text="Proveedor activo" Style="{StaticResource SM.Text.Label}" Margin="0,0,0,4"/>
+                                    <ComboBox x:Name="CreateSupplier" Style="{StaticResource SM.Input.ComboBox}" AutomationProperties.Name="Proveedor activo" DisplayMemberPath="Name" SelectionChanged="CreateSupplierChanged"/>
+                                </StackPanel>
+                                <StackPanel Margin="0,0,0,10">
+                                    <TextBlock Text="Producto asociado" Style="{StaticResource SM.Text.Label}" Margin="0,0,0,4"/>
+                                    <ComboBox x:Name="CreateProduct" Style="{StaticResource SM.Input.ComboBox}" AutomationProperties.Name="Producto asociado" DisplayMemberPath="Name"/>
+                                </StackPanel>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Grid.Column="0" Margin="0,0,10,0">
+                                        <StackPanel Margin="0,0,0,10">
+                                            <TextBlock Text="Destino" Style="{StaticResource SM.Text.Label}" Margin="0,0,0,4"/>
+                                            <ComboBox x:Name="CreateDestination" Style="{StaticResource SM.Input.ComboBox}" AutomationProperties.Name="Destino" SelectedIndex="0">
+                                                <ComboBoxItem Content="Almacen"/>
+                                                <ComboBoxItem Content="Piso"/>
+                                            </ComboBox>
+                                        </StackPanel>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1" Margin="0">
+                                        <StackPanel Margin="0,0,0,10">
+                                            <TextBlock Text="Cantidad solicitada" Style="{StaticResource SM.Text.Label}" Margin="0,0,0,4"/>
+                                            <TextBox x:Name="CreateQuantity" Style="{StaticResource SM.Input.TextBox}" AutomationProperties.Name="Cantidad solicitada"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </Grid>
+                                <WrapPanel Margin="0,4,0,0">
+                                    <Button Content="Agregar renglón" Click="AddOrderLine" Style="{StaticResource SM.Button.Primary}" Margin="0,0,8,8"/>
+                                </WrapPanel>
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource SM.Panel.Card}" Margin="0,0,0,12">
+                            <StackPanel>
+                                <TextBlock Text="2. Renglones del borrador" Style="{StaticResource SM.Text.Subsection}" Margin="0,0,0,8"/>
+                                <Grid Height="220" Margin="0,0,0,10">
+                                    <DataGrid x:Name="OrderDraftGrid" Style="{StaticResource SM.Table.Default}" IsReadOnly="True" CanUserAddRows="False" CanUserDeleteRows="False" AutoGenerateColumns="False" CanUserReorderColumns="False" CanUserSortColumns="False" SelectionMode="Single" HeadersVisibility="Column" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" EnableRowVirtualization="True">
+                                        <DataGrid.Columns>
+                                            <DataGridTextColumn Header="Producto" Binding="{Binding Product}" Width="*" MinWidth="65"/>
+                                            <DataGridTextColumn Header="Unidad" Binding="{Binding Unit}" Width="105" MinWidth="65"/>
+                                            <DataGridTextColumn Header="Destino" Binding="{Binding Destination}" Width="110" MinWidth="65"/>
+                                            <DataGridTextColumn Header="Solicitado" Binding="{Binding Quantity}" Width="115" MinWidth="65"/>
+                                        </DataGrid.Columns>
+                                    </DataGrid>
+                                    <Border Background="{DynamicResource SM.Brush.Surface}" IsHitTestVisible="False" Margin="1,42,1,1">
+                                        <Border.Style>
+                                            <Style TargetType="Border">
+                                                <Setter Property="Visibility" Value="Collapsed"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding HasItems, ElementName=OrderDraftGrid}" Value="False">
+                                                        <Setter Property="Visibility" Value="Visible"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Border.Style>
+                                        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Margin="12">
+                                            <TextBlock Text="Sin registros para mostrar" Style="{StaticResource SM.Text.Subsection}" TextAlignment="Center"/>
+                                            <TextBlock Text="Selecciona un registro relacionado o actualiza la consulta." Style="{StaticResource SM.Text.Caption}" TextAlignment="Center" Margin="0,4,0,0"/>
+                                        </StackPanel>
+                                    </Border>
+                                </Grid>
+                                <WrapPanel Margin="0,4,0,0">
+                                    <Button Content="Quitar renglón seleccionado" Click="RemoveOrderLine" Style="{StaticResource SM.Button.Secondary}" Margin="0,0,8,8"/>
+                                </WrapPanel>
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource SM.Panel.Card}" Margin="0,0,0,12">
+                            <StackPanel>
+                                <TextBlock Text="3. Confirmación" Style="{StaticResource SM.Text.Subsection}" Margin="0,0,0,8"/>
+                                <TextBlock Text="La confirmación registra el pedido sin modificar el inventario." Style="{StaticResource SM.Text.Caption}" Margin="0,0,0,10"/>
+                                <StackPanel Margin="0,0,0,10">
+                                    <TextBlock Text="Observaciones del pedido" Style="{StaticResource SM.Text.Label}" Margin="0,0,0,4"/>
+                                    <TextBox x:Name="OrderNotes" Style="{StaticResource SM.Input.TextArea}" AutomationProperties.Name="Observaciones del pedido" TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto" MaxHeight="140"/>
+                                </StackPanel>
+                                <WrapPanel Margin="0,4,0,0">
+                                    <Button Content="Confirmar pedido" Click="SaveOrder" Style="{StaticResource SM.Button.Primary}" Margin="0,0,8,8"/>
+                                </WrapPanel>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
             </TabItem>
             <TabItem Header="Historial y recepciones">
-                <ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Margin="8">
-                    <WrapPanel><StackPanel Width="270"><TextBlock Text="Filtrar proveedor (vacío = todos)"/><ComboBox x:Name="HistorySupplier" DisplayMemberPath="Name" SelectionChanged="HistorySupplierChanged"/></StackPanel><Button Content="Todos" Click="ClearFilter" VerticalAlignment="Bottom"/><Button Content="Actualizar" Click="RefreshAll" VerticalAlignment="Bottom"/></WrapPanel>
-                    <DataGrid x:Name="OrdersGrid" Height="160" SelectionChanged="OrderSelected"><DataGrid.Columns><DataGridTextColumn Header="Folio" Binding="{Binding Folio}" Width="2*"/><DataGridTextColumn Header="Proveedor" Binding="{Binding Supplier}" Width="*"/><DataGridTextColumn Header="Fecha" Binding="{Binding Date}"/><DataGridTextColumn Header="Estado" Binding="{Binding State}"/><DataGridTextColumn Header="Usuario" Binding="{Binding User}"/><DataGridTextColumn Header="Observaciones" Binding="{Binding Notes}"/></DataGrid.Columns></DataGrid>
-                    <TextBlock Text="Conciliación del pedido seleccionado" FontWeight="SemiBold" Margin="4,10,0,0"/>
-                    <DataGrid x:Name="LinesGrid" Height="150" SelectionChanged="LineSelected"><DataGrid.Columns><DataGridTextColumn Header="Producto" Binding="{Binding Product}" Width="*"/><DataGridTextColumn Header="Unidad" Binding="{Binding Unit}"/><DataGridTextColumn Header="Destino" Binding="{Binding Destination}"/><DataGridTextColumn Header="Solicitado" Binding="{Binding Ordered}"/><DataGridTextColumn Header="Recibido" Binding="{Binding Received}"/><DataGridTextColumn Header="Pendiente" Binding="{Binding Pending}"/><DataGridTextColumn Header="Excedente" Binding="{Binding Excess}"/></DataGrid.Columns></DataGrid>
-                    <TextBlock Text="Nueva recepción: selecciona un renglón arriba" FontWeight="SemiBold" Margin="4,10,0,0"/>
-                    <WrapPanel><StackPanel Width="230"><TextBlock Text="Lote (solo almacén)"/><ComboBox x:Name="ReceiptLot" DisplayMemberPath="Code"/></StackPanel><StackPanel Width="145"><TextBlock Text="Cantidad recibida"/><TextBox x:Name="ReceiptQuantity"/></StackPanel><StackPanel Width="255"><TextBlock Text="Observación del renglón"/><TextBox x:Name="ReceiptLineNotes"/></StackPanel><Button Content="Agregar recepción" Click="AddReceiptLine" VerticalAlignment="Bottom"/></WrapPanel>
-                    <DataGrid x:Name="ReceiptDraftGrid" Height="130"><DataGrid.Columns><DataGridTextColumn Header="Producto" Binding="{Binding Product}" Width="*"/><DataGridTextColumn Header="Destino" Binding="{Binding Destination}"/><DataGridTextColumn Header="Lote" Binding="{Binding Lot}"/><DataGridTextColumn Header="Cantidad" Binding="{Binding Quantity}"/><DataGridTextColumn Header="Observación" Binding="{Binding Notes}" Width="*"/></DataGrid.Columns></DataGrid>
-                    <Button Content="Quitar línea seleccionada" Click="RemoveReceiptLine" HorizontalAlignment="Left"/>
-                    <TextBlock Text="Observación general de recepción"/><TextBox x:Name="ReceiptNotes"/>
-                    <Button Content="Confirmar recepción completa" Click="SaveReceipt" HorizontalAlignment="Left"/>
-                    <TextBlock Text="Recepciones confirmadas del pedido" FontWeight="SemiBold" Margin="4,10,0,0"/>
-                    <DataGrid x:Name="ReceiptsGrid" Height="180"><DataGrid.Columns><DataGridTextColumn Header="Folio" Binding="{Binding Folio}" Width="2*"/><DataGridTextColumn Header="Fecha" Binding="{Binding Date}"/><DataGridTextColumn Header="Producto" Binding="{Binding Product}" Width="*"/><DataGridTextColumn Header="Destino" Binding="{Binding Destination}"/><DataGridTextColumn Header="Lote" Binding="{Binding Lot}"/><DataGridTextColumn Header="Cantidad" Binding="{Binding Quantity}"/><DataGridTextColumn Header="Usuario" Binding="{Binding User}"/><DataGridTextColumn Header="Observaciones" Binding="{Binding Notes}"/></DataGrid.Columns></DataGrid>
-                </StackPanel></ScrollViewer>
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                    <StackPanel Margin="0,10,4,0">
+                        <Border Style="{StaticResource SM.Panel.Card}" Margin="0,0,0,12">
+                            <StackPanel>
+                                <TextBlock Text="1. Seleccionar pedido" Style="{StaticResource SM.Text.Subsection}" Margin="0,0,0,8"/>
+                                <StackPanel Margin="0,0,0,10">
+                                    <TextBlock Text="Filtrar proveedor (vacío = todos)" Style="{StaticResource SM.Text.Label}" Margin="0,0,0,4"/>
+                                    <ComboBox x:Name="HistorySupplier" Style="{StaticResource SM.Input.ComboBox}" AutomationProperties.Name="Filtrar proveedor (vacío = todos)" DisplayMemberPath="Name" SelectionChanged="HistorySupplierChanged"/>
+                                </StackPanel>
+                                <WrapPanel Margin="0,4,0,0">
+                                    <Button Content="Todos" Click="ClearFilter" Style="{StaticResource SM.Button.Secondary}" Margin="0,0,8,8"/>
+                                    <Button Content="Actualizar" Click="RefreshAll" Style="{StaticResource SM.Button.Secondary}" Margin="0,0,8,8"/>
+                                </WrapPanel>
+                                <Grid Height="220" Margin="0,0,0,10">
+                                    <DataGrid x:Name="OrdersGrid" Style="{StaticResource SM.Table.Default}" IsReadOnly="True" CanUserAddRows="False" CanUserDeleteRows="False" AutoGenerateColumns="False" CanUserReorderColumns="False" CanUserSortColumns="False" SelectionMode="Single" HeadersVisibility="Column" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" EnableRowVirtualization="True" SelectionChanged="OrderSelected">
+                                        <DataGrid.Columns>
+                                            <DataGridTextColumn Header="Folio" Binding="{Binding Folio}" Width="240" MinWidth="65"/>
+                                            <DataGridTextColumn Header="Proveedor" Binding="{Binding Supplier}" Width="*" MinWidth="65"/>
+                                            <DataGridTextColumn Header="Fecha" Binding="{Binding Date}" Width="170" MinWidth="65"/>
+                                            <DataGridTemplateColumn Header="Estado" Width="205" MinWidth="110">
+                                                <DataGridTemplateColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <Border Style="{StaticResource UI08.StateBadge}">
+                                                            <TextBlock Text="{Binding State}" Style="{StaticResource UI08.StateText}"/>
+                                                        </Border>
+                                                    </DataTemplate>
+                                                </DataGridTemplateColumn.CellTemplate>
+                                            </DataGridTemplateColumn>
+                                            <DataGridTextColumn Header="Usuario" Binding="{Binding User}" Width="130" MinWidth="65"/>
+                                            <DataGridTextColumn Header="Observaciones" Binding="{Binding Notes}" Width="220" MinWidth="65"/>
+                                        </DataGrid.Columns>
+                                    </DataGrid>
+                                    <Border Background="{DynamicResource SM.Brush.Surface}" IsHitTestVisible="False" Margin="1,42,1,1">
+                                        <Border.Style>
+                                            <Style TargetType="Border">
+                                                <Setter Property="Visibility" Value="Collapsed"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding HasItems, ElementName=OrdersGrid}" Value="False">
+                                                        <Setter Property="Visibility" Value="Visible"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Border.Style>
+                                        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Margin="12">
+                                            <TextBlock Text="Sin registros para mostrar" Style="{StaticResource SM.Text.Subsection}" TextAlignment="Center"/>
+                                            <TextBlock Text="Selecciona un registro relacionado o actualiza la consulta." Style="{StaticResource SM.Text.Caption}" TextAlignment="Center" Margin="0,4,0,0"/>
+                                        </StackPanel>
+                                    </Border>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource SM.Panel.Card}" Margin="0,0,0,12">
+                            <StackPanel>
+                                <TextBlock Text="2. Conciliación del pedido seleccionado" Style="{StaticResource SM.Text.Subsection}" Margin="0,0,0,8"/>
+                                <TextBlock Text="Selecciona un renglón para preparar una recepción. Las cantidades corresponden al pedido seleccionado." Style="{StaticResource SM.Text.Caption}" Margin="0,0,0,10"/>
+                                <Grid Height="200" Margin="0,0,0,10">
+                                    <DataGrid x:Name="LinesGrid" Style="{StaticResource SM.Table.Default}" IsReadOnly="True" CanUserAddRows="False" CanUserDeleteRows="False" AutoGenerateColumns="False" CanUserReorderColumns="False" CanUserSortColumns="False" SelectionMode="Single" HeadersVisibility="Column" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" EnableRowVirtualization="True" SelectionChanged="LineSelected">
+                                        <DataGrid.Columns>
+                                            <DataGridTextColumn Header="Producto" Binding="{Binding Product}" Width="*" MinWidth="65"/>
+                                            <DataGridTextColumn Header="Unidad" Binding="{Binding Unit}" Width="100" MinWidth="65"/>
+                                            <DataGridTextColumn Header="Destino" Binding="{Binding Destination}" Width="110" MinWidth="65"/>
+                                            <DataGridTextColumn Header="Solicitado" Binding="{Binding Ordered}" Width="105" MinWidth="65"/>
+                                            <DataGridTextColumn Header="Recibido" Binding="{Binding Received}" Width="105" MinWidth="65"/>
+                                            <DataGridTextColumn Header="Pendiente" Binding="{Binding Pending}" Width="105" MinWidth="65"/>
+                                            <DataGridTextColumn Header="Excedente" Binding="{Binding Excess}" Width="105" MinWidth="65"/>
+                                        </DataGrid.Columns>
+                                    </DataGrid>
+                                    <Border Background="{DynamicResource SM.Brush.Surface}" IsHitTestVisible="False" Margin="1,42,1,1">
+                                        <Border.Style>
+                                            <Style TargetType="Border">
+                                                <Setter Property="Visibility" Value="Collapsed"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding HasItems, ElementName=LinesGrid}" Value="False">
+                                                        <Setter Property="Visibility" Value="Visible"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Border.Style>
+                                        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Margin="12">
+                                            <TextBlock Text="Sin registros para mostrar" Style="{StaticResource SM.Text.Subsection}" TextAlignment="Center"/>
+                                            <TextBlock Text="Selecciona un registro relacionado o actualiza la consulta." Style="{StaticResource SM.Text.Caption}" TextAlignment="Center" Margin="0,4,0,0"/>
+                                        </StackPanel>
+                                    </Border>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource SM.Panel.Card}" Margin="0,0,0,12">
+                            <StackPanel>
+                                <TextBlock Text="3. Nueva recepción" Style="{StaticResource SM.Text.Subsection}" Margin="0,0,0,8"/>
+                                <Border Background="{DynamicResource SM.Brush.InfoSurface}" CornerRadius="6" Padding="10" Margin="0,0,0,10">
+                                    <TextBlock Text="Almacén requiere lote; piso no modifica existencias. Documenta los excedentes en la observación del renglón." Style="{StaticResource SM.Text.Body}" Foreground="{DynamicResource SM.Brush.InfoText}"/>
+                                </Border>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Grid.Column="0" Margin="0,0,10,0">
+                                        <StackPanel Margin="0,0,0,10">
+                                            <TextBlock Text="Lote (solo almacén)" Style="{StaticResource SM.Text.Label}" Margin="0,0,0,4"/>
+                                            <ComboBox x:Name="ReceiptLot" Style="{StaticResource SM.Input.ComboBox}" AutomationProperties.Name="Lote (solo almacén)" DisplayMemberPath="Code"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1" Margin="0">
+                                        <StackPanel Margin="0,0,0,10">
+                                            <TextBlock Text="Cantidad recibida" Style="{StaticResource SM.Text.Label}" Margin="0,0,0,4"/>
+                                            <TextBox x:Name="ReceiptQuantity" Style="{StaticResource SM.Input.TextBox}" AutomationProperties.Name="Cantidad recibida"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </Grid>
+                                <StackPanel Margin="0,0,0,10">
+                                    <TextBlock Text="Observación del renglón" Style="{StaticResource SM.Text.Label}" Margin="0,0,0,4"/>
+                                    <TextBox x:Name="ReceiptLineNotes" Style="{StaticResource SM.Input.TextBox}" AutomationProperties.Name="Observación del renglón"/>
+                                </StackPanel>
+                                <WrapPanel Margin="0,4,0,0">
+                                    <Button Content="Agregar recepción" Click="AddReceiptLine" Style="{StaticResource SM.Button.Primary}" Margin="0,0,8,8"/>
+                                </WrapPanel>
+                                <Grid Height="190" Margin="0,0,0,10">
+                                    <DataGrid x:Name="ReceiptDraftGrid" Style="{StaticResource SM.Table.Default}" IsReadOnly="True" CanUserAddRows="False" CanUserDeleteRows="False" AutoGenerateColumns="False" CanUserReorderColumns="False" CanUserSortColumns="False" SelectionMode="Single" HeadersVisibility="Column" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" EnableRowVirtualization="True">
+                                        <DataGrid.Columns>
+                                            <DataGridTextColumn Header="Producto" Binding="{Binding Product}" Width="*" MinWidth="65"/>
+                                            <DataGridTextColumn Header="Destino" Binding="{Binding Destination}" Width="110" MinWidth="65"/>
+                                            <DataGridTextColumn Header="Lote" Binding="{Binding Lot}" Width="140" MinWidth="65"/>
+                                            <DataGridTextColumn Header="Cantidad" Binding="{Binding Quantity}" Width="100" MinWidth="65"/>
+                                            <DataGridTextColumn Header="Observación" Binding="{Binding Notes}" Width="220" MinWidth="65"/>
+                                        </DataGrid.Columns>
+                                    </DataGrid>
+                                    <Border Background="{DynamicResource SM.Brush.Surface}" IsHitTestVisible="False" Margin="1,42,1,1">
+                                        <Border.Style>
+                                            <Style TargetType="Border">
+                                                <Setter Property="Visibility" Value="Collapsed"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding HasItems, ElementName=ReceiptDraftGrid}" Value="False">
+                                                        <Setter Property="Visibility" Value="Visible"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Border.Style>
+                                        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Margin="12">
+                                            <TextBlock Text="Sin registros para mostrar" Style="{StaticResource SM.Text.Subsection}" TextAlignment="Center"/>
+                                            <TextBlock Text="Selecciona un registro relacionado o actualiza la consulta." Style="{StaticResource SM.Text.Caption}" TextAlignment="Center" Margin="0,4,0,0"/>
+                                        </StackPanel>
+                                    </Border>
+                                </Grid>
+                                <WrapPanel Margin="0,4,0,0">
+                                    <Button Content="Quitar línea seleccionada" Click="RemoveReceiptLine" Style="{StaticResource SM.Button.Secondary}" Margin="0,0,8,8"/>
+                                </WrapPanel>
+                                <StackPanel Margin="0,0,0,10">
+                                    <TextBlock Text="Observación general de recepción" Style="{StaticResource SM.Text.Label}" Margin="0,0,0,4"/>
+                                    <TextBox x:Name="ReceiptNotes" Style="{StaticResource SM.Input.TextBox}" AutomationProperties.Name="Observación general de recepción"/>
+                                </StackPanel>
+                                <WrapPanel Margin="0,4,0,0">
+                                    <Button Content="Confirmar recepción completa" Click="SaveReceipt" Style="{StaticResource SM.Button.Primary}" Margin="0,0,8,8"/>
+                                </WrapPanel>
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource SM.Panel.Card}" Margin="0,0,0,12">
+                            <StackPanel>
+                                <TextBlock Text="4. Recepciones confirmadas" Style="{StaticResource SM.Text.Subsection}" Margin="0,0,0,8"/>
+                                <Grid Height="230" Margin="0,0,0,10">
+                                    <DataGrid x:Name="ReceiptsGrid" Style="{StaticResource SM.Table.Default}" IsReadOnly="True" CanUserAddRows="False" CanUserDeleteRows="False" AutoGenerateColumns="False" CanUserReorderColumns="False" CanUserSortColumns="False" SelectionMode="Single" HeadersVisibility="Column" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" EnableRowVirtualization="True">
+                                        <DataGrid.Columns>
+                                            <DataGridTextColumn Header="Folio" Binding="{Binding Folio}" Width="240" MinWidth="65"/>
+                                            <DataGridTextColumn Header="Fecha" Binding="{Binding Date}" Width="170" MinWidth="65"/>
+                                            <DataGridTextColumn Header="Producto" Binding="{Binding Product}" Width="*" MinWidth="65"/>
+                                            <DataGridTextColumn Header="Destino" Binding="{Binding Destination}" Width="110" MinWidth="65"/>
+                                            <DataGridTextColumn Header="Lote" Binding="{Binding Lot}" Width="140" MinWidth="65"/>
+                                            <DataGridTextColumn Header="Cantidad" Binding="{Binding Quantity}" Width="100" MinWidth="65"/>
+                                            <DataGridTextColumn Header="Usuario" Binding="{Binding User}" Width="130" MinWidth="65"/>
+                                            <DataGridTextColumn Header="Observaciones" Binding="{Binding Notes}" Width="220" MinWidth="65"/>
+                                        </DataGrid.Columns>
+                                    </DataGrid>
+                                    <Border Background="{DynamicResource SM.Brush.Surface}" IsHitTestVisible="False" Margin="1,42,1,1">
+                                        <Border.Style>
+                                            <Style TargetType="Border">
+                                                <Setter Property="Visibility" Value="Collapsed"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding HasItems, ElementName=ReceiptsGrid}" Value="False">
+                                                        <Setter Property="Visibility" Value="Visible"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Border.Style>
+                                        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Margin="12">
+                                            <TextBlock Text="Sin registros para mostrar" Style="{StaticResource SM.Text.Subsection}" TextAlignment="Center"/>
+                                            <TextBlock Text="Selecciona un registro relacionado o actualiza la consulta." Style="{StaticResource SM.Text.Caption}" TextAlignment="Center" Margin="0,4,0,0"/>
+                                        </StackPanel>
+                                    </Border>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
             </TabItem>
         </TabControl>
-        <TextBlock x:Name="StatusText" Grid.Row="2" TextWrapping="Wrap" Margin="4,8,4,0" FontWeight="SemiBold"/>
+        <Border Grid.Row="2" Style="{StaticResource SM.Panel.Subtle}" Padding="8" Margin="0,10,0,0">
+            <ScrollViewer MaxHeight="76" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                <TextBlock x:Name="StatusText" Style="{StaticResource SM.Text.Body}" AutomationProperties.LiveSetting="Polite"/>
+            </ScrollViewer>
+        </Border>
     </Grid>
 </Page>

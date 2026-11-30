@@ -27,8 +27,8 @@
                             <Grid Height="300" Margin="0,12,0,12">
                                 <DataGrid x:Name="SuppliersGrid" Style="{StaticResource SM.Table.Default}" ItemsSource="{Binding Suppliers}" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single" CanUserAddRows="False" CanUserDeleteRows="False" HeadersVisibility="Column" EnableRowVirtualization="True" ScrollViewer.HorizontalScrollBarVisibility="Auto" SelectedItem="{Binding SelectedSupplier, Mode=TwoWay}">
                                     <DataGrid.Columns>
-                                        <DataGridTextColumn Header="Proveedor" Binding="{Binding SupplierName}" Width="2*" MinWidth="115"/>
-                                        <DataGridTextColumn Header="Teléfono" Binding="{Binding Phone}" Width="*" MinWidth="95"/>
+                                        <DataGridTextColumn Header="Proveedor" Binding="{Binding SupplierName}" Width="2*" MinWidth="115" ElementStyle="{StaticResource SM.Table.Text}"/>
+                                        <DataGridTextColumn Header="Teléfono" Binding="{Binding Phone}" Width="*" MinWidth="95" ElementStyle="{StaticResource SM.Table.Text}"/>
                                         <DataGridCheckBoxColumn Header="Activo" Binding="{Binding Active}" Width="72"/>
                                     </DataGrid.Columns>
                                 </DataGrid>

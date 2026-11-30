@@ -22,6 +22,8 @@
             </Trigger>
         </Style.Triggers>
     </Style>
+
+    
     <!-- La fila dibuja el fondo seleccionado; las celdas no lo cubren. -->
     <Style x:Key="SM.Table.Cell" TargetType="{x:Type DataGridCell}" BasedOn="{StaticResource MaterialDesignDataGridCell}">
         <Setter Property="Background" Value="Transparent"/>
@@ -58,6 +60,31 @@
         <Setter Property="CanUserReorderColumns" Value="False"/>
         <Setter Property="CanUserSortColumns" Value="False"/>
         <Setter Property="materialDesign:DataGridAssist.SelectedCellBorderBrush" Value="Transparent"/>
+        <Style.Resources>
+            <Style TargetType="{x:Type TextBlock}">
+
+                <Setter Property="TextTrimming"
+        Value="CharacterEllipsis"/>
+
+                <Setter Property="TextWrapping"
+        Value="NoWrap"/>
+
+                <Setter Property="VerticalAlignment"
+        Value="Center"/>
+
+                <Setter Property="ToolTip"
+        Value="{Binding Text,
+        RelativeSource={RelativeSource Self}}"/>
+
+                <Setter Property="ToolTipService.InitialShowDelay"
+        Value="400"/>
+
+                <Setter Property="ToolTipService.ShowDuration"
+        Value="15000"/>
+
+            </Style>
+
+        </Style.Resources>
     </Style>
 
     <Style x:Key="SM.Table.Text"

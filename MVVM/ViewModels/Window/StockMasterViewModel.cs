@@ -46,8 +46,8 @@ namespace Almacen_Sistema.MVVM.ViewModels.Window
                 new MenuNavItem("Documentos",PackIconKind.FileDocumentOutline,new DocumentosView()),
                 new MenuNavItem("Configuración",PackIconKind.Settings,new ConfiguracionView(accessEnabled)),
                 new MenuNavItem("Proveedores",PackIconKind.PackageVariant,new SuppliersView()),
-                new MenuNavItem("Lotes",PackIconKind.Warehouse,new LotsView()
-)
+                new MenuNavItem("Lotes",PackIconKind.Warehouse,new LotsView()),
+                new MenuNavItem("Conteos",PackIconKind.Warehouse,new CountsView(accessEnabled))
         };
 
 
@@ -86,6 +86,9 @@ namespace Almacen_Sistema.MVVM.ViewModels.Window
                         break;
                     case "Lotes":
                         ContentPage = Activator.CreateInstance(typeof(LotsView));
+                        break;
+                    case "Conteos":
+                        ContentPage = new CountsView(this.userAccess);
                         break;
                 }
             }

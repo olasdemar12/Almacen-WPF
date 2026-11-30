@@ -10,7 +10,8 @@ namespace Almacen_Sistema.MVVM.Models.Movements
     public enum TypeMovementTransaction
     {
         Entrada,
-        Salida
+        Salida,
+        Ajuste
     }
     public partial class TransactionHistory:ObservableObject
     {

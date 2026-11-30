@@ -31,7 +31,7 @@ FROM
 TransactionHistory as t INNER JOIN Products as p 
 ON p.IdProduct = t.IdProduct
 LEFT JOIN Categorys as c
-ON p.IdCategory = c.IdCategory 
+ON p.IdCategory = c.IdCategory WHERE t.Confirmed = 1
 ORDER BY c.CategoryName ASC,t.TypeMovement ASC, t.Quantity DESC
 ";
                 using SqliteDataReader reader = await command.ExecuteReaderAsync();
@@ -47,7 +47,7 @@ ORDER BY c.CategoryName ASC,t.TypeMovement ASC, t.Quantity DESC
                         reader.GetInt32(0),
                         await reader.IsDBNullAsync(1) ? 0 : reader.GetInt32(1),
                         date,
-                        reader.GetString(3) == "Entrada" ? TypeMovementTransaction.Entrada : TypeMovementTransaction.Salida,
+                        Enum.Parse<TypeMovementTransaction>(reader.GetString(3)),
                         reader.GetString(4),
                         await reader.IsDBNullAsync(5) ? "Sin Asignar" : reader.GetString(5),
                         reader.GetDecimal(6)

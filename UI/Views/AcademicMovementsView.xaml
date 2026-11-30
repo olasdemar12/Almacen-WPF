@@ -1,0 +1,60 @@
+<Page x:Class="Almacen_Sistema.UI.Views.AcademicMovementsView"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Movimientos por lote">
+ <Grid Margin="16">
+  <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+  <StackPanel Margin="0,0,0,10">
+   <TextBlock Text="Movimientos por lote" FontSize="24" FontWeight="SemiBold"/>
+   <TextBlock Text="Las operaciones confirmadas no se editan. Las recepciones directas a piso no modifican el almacén." TextWrapping="Wrap"/>
+  </StackPanel>
+  <Grid Grid.Row="1">
+   <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="12"/><ColumnDefinition Width="2*"/></Grid.ColumnDefinitions>
+   <ScrollViewer VerticalScrollBarVisibility="Auto">
+    <StackPanel Margin="0,0,8,4">
+     <TextBlock Text="Nueva operación" FontSize="17" FontWeight="SemiBold"/>
+     <TextBlock Text="Usuario" Margin="0,6,0,0"/><TextBlock Text="{Binding UserName}" FontWeight="SemiBold"/>
+     <TextBlock Text="Tipo (Piso = recepción directa)" Margin="0,8,0,2"/>
+     <ComboBox ItemsSource="{Binding Kinds}" SelectedItem="{Binding Kind, Mode=TwoWay}"/>
+     <TextBlock Text="Producto" Margin="0,8,0,2"/>
+     <ComboBox ItemsSource="{Binding Products}" DisplayMemberPath="Name" SelectedItem="{Binding SelectedProduct, Mode=TwoWay}"/>
+     <TextBlock Text="Proveedor asociado" Margin="0,8,0,2"/>
+     <ComboBox ItemsSource="{Binding Suppliers}" DisplayMemberPath="Name" SelectedItem="{Binding SelectedSupplier, Mode=TwoWay}" IsEnabled="{Binding NeedsSupplier}"/>
+     <TextBlock Text="Lote (regístralo antes en Lotes)" Margin="0,8,0,2" TextWrapping="Wrap"/>
+     <ComboBox ItemsSource="{Binding Lots}" DisplayMemberPath="Display" SelectedItem="{Binding SelectedLot, Mode=TwoWay}" IsEnabled="{Binding NeedsLot}"/>
+     <TextBlock Text="{Binding StockText}" TextWrapping="Wrap" FontWeight="SemiBold" Margin="0,5,0,0"/>
+     <TextBlock Text="Cantidad" Margin="0,8,0,2"/><TextBox Text="{Binding QuantityText, UpdateSourceTrigger=PropertyChanged}"/>
+     <TextBlock Text="Motivo obligatorio" Margin="0,8,0,2"/><ComboBox ItemsSource="{Binding Reasons}" SelectedItem="{Binding Reason, Mode=TwoWay}"/>
+     <TextBlock Text="Observaciones" Margin="0,8,0,2"/><TextBox Text="{Binding Notes, UpdateSourceTrigger=PropertyChanged}" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="48"/>
+     <Button Content="Confirmar operación" Command="{Binding ConfirmCommand}" Margin="0,10,0,5"/>
+     <Button Content="Actualizar catálogos e historial" Command="{Binding RefreshCommand}"/>
+    </StackPanel>
+   </ScrollViewer>
+   <Grid Grid.Column="2">
+    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+    <StackPanel Margin="0,0,0,8">
+     <TextBlock Text="Historial confirmado" FontSize="17" FontWeight="SemiBold"/>
+     <TextBlock Text="Buscar por folio, producto, lote, proveedor, usuario, fecha o motivo" TextWrapping="Wrap" Margin="0,6,0,2"/>
+     <TextBox Text="{Binding HistorySearch, UpdateSourceTrigger=PropertyChanged}"/>
+     <ComboBox ItemsSource="{Binding HistoryKinds}" SelectedItem="{Binding HistoryKind, Mode=TwoWay}" Margin="0,6,0,0"/>
+    </StackPanel>
+    <DataGrid Grid.Row="1" ItemsSource="{Binding History}" IsReadOnly="True" AutoGenerateColumns="False" CanUserAddRows="False" HorizontalScrollBarVisibility="Auto">
+     <DataGrid.Columns>
+      <DataGridTextColumn Header="Fecha" Binding="{Binding Date}" Width="Auto"/>
+      <DataGridTextColumn Header="Tipo" Binding="{Binding Kind}" Width="Auto"/>
+      <DataGridTextColumn Header="Producto" Binding="{Binding Product}" Width="Auto"/>
+      <DataGridTextColumn Header="Lote" Binding="{Binding Lot}" Width="Auto"/>
+      <DataGridTextColumn Header="Cantidad" Binding="{Binding Quantity, StringFormat={}{0:0.####}}" Width="Auto"/>
+      <DataGridTextColumn Header="Antes" Binding="{Binding Before}" Width="Auto"/>
+      <DataGridTextColumn Header="Después" Binding="{Binding After}" Width="Auto"/>
+      <DataGridTextColumn Header="Folio" Binding="{Binding Folio}" Width="Auto"/>
+      <DataGridTextColumn Header="Proveedor" Binding="{Binding Supplier}" Width="Auto"/>
+      <DataGridTextColumn Header="Usuario" Binding="{Binding User}" Width="Auto"/>
+      <DataGridTextColumn Header="Motivo" Binding="{Binding Reason}" Width="Auto"/>
+      <DataGridTextColumn Header="Observaciones" Binding="{Binding Notes}" Width="Auto"/>
+     </DataGrid.Columns>
+    </DataGrid>
+   </Grid>
+  </Grid>
+  <TextBlock Grid.Row="2" Text="{Binding Status}" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,10,0,0"/>
+ </Grid>
+</Page>

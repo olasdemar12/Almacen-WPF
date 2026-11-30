@@ -41,7 +41,7 @@ namespace Almacen_Sistema.MVVM.ViewModels.Window
         {
                 new MenuNavItem("Inicio",PackIconKind.Home, new InicioView(productActon,movementAction,documentAction)),
                 new MenuNavItem("Productos",PackIconKind.PackageVariant,new ProductosView()),
-                new MenuNavItem("Movimientos",PackIconKind.SwapHorizontal, new MovimientosView()),
+                new MenuNavItem("Movimientos",PackIconKind.SwapHorizontal,  new AcademicMovementsView(accessEnabled)),
                 new MenuNavItem("Inventario",PackIconKind.Warehouse,new InvetarioView()),
                 new MenuNavItem("Documentos",PackIconKind.FileDocumentOutline,new DocumentosView()),
                 new MenuNavItem("Configuración",PackIconKind.Settings,new ConfiguracionView(accessEnabled)),
@@ -70,7 +70,7 @@ namespace Almacen_Sistema.MVVM.ViewModels.Window
                         ContentPage = Activator.CreateInstance(typeof(ProductosView));
                         break;
                     case "Movimientos":
-                        ContentPage = Activator.CreateInstance(typeof(MovimientosView));
+                        ContentPage = new AcademicMovementsView(this.userAccess);
                         break;
                     case "Inventario":
                        ContentPage = Activator.CreateInstance(typeof(InvetarioView));

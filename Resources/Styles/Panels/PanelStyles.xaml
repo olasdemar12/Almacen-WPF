@@ -1,0 +1,14 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Style x:Key="SM.Panel.Card" TargetType="{x:Type Border}">
+        <Setter Property="Background" Value="{DynamicResource SM.Brush.Surface}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource SM.Brush.Divider}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="CornerRadius" Value="{DynamicResource SM.Radius.Panel}"/>
+        <Setter Property="Padding" Value="{DynamicResource SM.Space.CardPadding}"/>
+    </Style>
+    <Style x:Key="SM.Panel.Subtle" TargetType="{x:Type Border}" BasedOn="{StaticResource SM.Panel.Card}">
+        <Setter Property="Background" Value="{DynamicResource SM.Brush.SurfaceSubtle}"/>
+    </Style>
+
+</ResourceDictionary>

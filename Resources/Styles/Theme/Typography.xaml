@@ -1,0 +1,37 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <FontFamily x:Key="SM.Font.Family">Segoe UI</FontFamily>
+
+    <Style x:Key="SM.Text.Body" TargetType="{x:Type TextBlock}">
+        <Setter Property="FontFamily" Value="{DynamicResource SM.Font.Family}"/>
+        <Setter Property="FontSize" Value="{DynamicResource SM.Size.Body}"/>
+        <Setter Property="Foreground" Value="{DynamicResource SM.Brush.Text}"/>
+        <Setter Property="TextWrapping" Value="Wrap"/>
+    </Style>
+    <Style x:Key="SM.Text.Title" TargetType="{x:Type TextBlock}" BasedOn="{StaticResource SM.Text.Body}">
+        <Setter Property="FontSize" Value="{DynamicResource SM.Size.Title}"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Foreground" Value="{DynamicResource SM.Brush.Text}"/>
+    </Style>
+    <Style x:Key="SM.Text.Section" TargetType="{x:Type TextBlock}" BasedOn="{StaticResource SM.Text.Body}">
+        <Setter Property="FontSize" Value="{DynamicResource SM.Size.Section}"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Foreground" Value="{DynamicResource SM.Brush.Text}"/>
+    </Style>
+    <Style x:Key="SM.Text.Subsection" TargetType="{x:Type TextBlock}" BasedOn="{StaticResource SM.Text.Body}">
+        <Setter Property="FontSize" Value="{DynamicResource SM.Size.Subsection}"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Foreground" Value="{DynamicResource SM.Brush.Text}"/>
+    </Style>
+    <Style x:Key="SM.Text.Label" TargetType="{x:Type TextBlock}" BasedOn="{StaticResource SM.Text.Body}">
+        <Setter Property="FontSize" Value="{DynamicResource SM.Size.Body}"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Foreground" Value="{DynamicResource SM.Brush.Text}"/>
+    </Style>
+    <Style x:Key="SM.Text.Caption" TargetType="{x:Type TextBlock}" BasedOn="{StaticResource SM.Text.Body}">
+        <Setter Property="FontSize" Value="{DynamicResource SM.Size.Caption}"/>
+        <Setter Property="FontWeight" Value="Normal"/>
+        <Setter Property="Foreground" Value="{DynamicResource SM.Brush.Muted}"/>
+    </Style>
+
+</ResourceDictionary>

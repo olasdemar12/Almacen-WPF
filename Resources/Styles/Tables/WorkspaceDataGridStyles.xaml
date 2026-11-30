@@ -1,0 +1,63 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes">
+    <Style x:Key="SM.Table.Header" TargetType="{x:Type DataGridColumnHeader}" BasedOn="{StaticResource MaterialDesignDataGridColumnHeader}">
+        <Setter Property="Background" Value="{DynamicResource SM.Brush.Canvas}"/>
+        <Setter Property="Foreground" Value="{DynamicResource SM.Brush.Muted}"/>
+        <Setter Property="FontFamily" Value="{DynamicResource SM.Font.Family}"/>
+        <Setter Property="FontSize" Value="{DynamicResource SM.Size.Body}"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="MinHeight" Value="{DynamicResource SM.Size.TableHeader}"/>
+        <Setter Property="Padding" Value="12,6"/>
+        <Setter Property="HorizontalContentAlignment" Value="Left"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+    </Style>
+    <Style x:Key="SM.Table.Row" TargetType="{x:Type DataGridRow}" BasedOn="{StaticResource MaterialDesignDataGridRow}">
+        <Setter Property="MinHeight" Value="{DynamicResource SM.Size.TableRow}"/>
+        <Setter Property="Foreground" Value="{DynamicResource SM.Brush.Text}"/>
+        <Style.Triggers>
+            <Trigger Property="IsSelected" Value="True">
+                <Setter Property="Background" Value="{DynamicResource SM.Brush.SelectedSurface}"/>
+                <Setter Property="Foreground" Value="{DynamicResource SM.Brush.Text}"/>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+    <!-- La fila dibuja el fondo seleccionado; las celdas no lo cubren. -->
+    <Style x:Key="SM.Table.Cell" TargetType="{x:Type DataGridCell}" BasedOn="{StaticResource MaterialDesignDataGridCell}">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="BorderBrush" Value="Transparent"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+        <Style.Triggers>
+            <Trigger Property="IsSelected" Value="True">
+                <Setter Property="Background" Value="Transparent"/>
+            </Trigger>
+            <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                <Setter Property="BorderBrush" Value="Transparent"/>
+                <Setter Property="BorderThickness" Value="0"/>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+    <Style x:Key="SM.Table.Default" TargetType="{x:Type DataGrid}" BasedOn="{StaticResource MaterialDesignDataGrid}">
+        <Setter Property="FontFamily" Value="{DynamicResource SM.Font.Family}"/>
+        <Setter Property="FontSize" Value="{DynamicResource SM.Size.Body}"/>
+        <Setter Property="Background" Value="{DynamicResource SM.Brush.Surface}"/>
+        <Setter Property="Foreground" Value="{DynamicResource SM.Brush.Text}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource SM.Brush.Divider}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="RowBackground" Value="{DynamicResource SM.Brush.Surface}"/>
+        <Setter Property="AlternatingRowBackground" Value="{DynamicResource SM.Brush.SurfaceSubtle}"/>
+        <Setter Property="AlternationCount" Value="2"/>
+        <Setter Property="HorizontalGridLinesBrush" Value="{DynamicResource SM.Brush.Divider}"/>
+        <Setter Property="GridLinesVisibility" Value="Horizontal"/>
+        <Setter Property="ColumnHeaderStyle" Value="{StaticResource SM.Table.Header}"/>
+        <Setter Property="RowStyle" Value="{StaticResource SM.Table.Row}"/>
+        <Setter Property="CellStyle" Value="{StaticResource SM.Table.Cell}"/>
+        <Setter Property="SelectionUnit" Value="FullRow"/>
+        <!-- Mantiene el orden definido por la vista; no permite ordenar con el encabezado. -->
+        <Setter Property="CanUserReorderColumns" Value="False"/>
+        <Setter Property="CanUserSortColumns" Value="False"/>
+        <Setter Property="materialDesign:DataGridAssist.SelectedCellBorderBrush" Value="Transparent"/>
+    </Style>
+
+</ResourceDictionary>

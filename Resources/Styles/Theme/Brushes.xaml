@@ -1,0 +1,40 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="Colors.xaml"/>
+    </ResourceDictionary.MergedDictionaries>
+
+    <SolidColorBrush x:Key="SM.Brush.Navy" Color="{StaticResource SM.Color.Navy}"/>
+    <SolidColorBrush x:Key="SM.Brush.Primary" Color="{StaticResource SM.Color.Primary}"/>
+    <SolidColorBrush x:Key="SM.Brush.Selected" Color="{StaticResource SM.Color.Selected}"/>
+    <SolidColorBrush x:Key="SM.Brush.PrimaryHover" Color="{StaticResource SM.Color.PrimaryHover}"/>
+    <SolidColorBrush x:Key="SM.Brush.PrimaryPressed" Color="{StaticResource SM.Color.PrimaryPressed}"/>
+    <SolidColorBrush x:Key="SM.Brush.Canvas" Color="{StaticResource SM.Color.Canvas}"/>
+    <SolidColorBrush x:Key="SM.Brush.Surface" Color="{StaticResource SM.Color.Surface}"/>
+    <SolidColorBrush x:Key="SM.Brush.SurfaceSubtle" Color="{StaticResource SM.Color.SurfaceSubtle}"/>
+    <SolidColorBrush x:Key="SM.Brush.Border" Color="{StaticResource SM.Color.Border}"/>
+    <SolidColorBrush x:Key="SM.Brush.Divider" Color="{StaticResource SM.Color.Divider}"/>
+    <SolidColorBrush x:Key="SM.Brush.Text" Color="{StaticResource SM.Color.Text}"/>
+    <SolidColorBrush x:Key="SM.Brush.Muted" Color="{StaticResource SM.Color.Muted}"/>
+    <SolidColorBrush x:Key="SM.Brush.OnPrimary" Color="{StaticResource SM.Color.OnPrimary}"/>
+    <SolidColorBrush x:Key="SM.Brush.DisabledBackground" Color="{StaticResource SM.Color.DisabledBackground}"/>
+    <SolidColorBrush x:Key="SM.Brush.DisabledText" Color="{StaticResource SM.Color.DisabledText}"/>
+    <SolidColorBrush x:Key="SM.Brush.SelectedSurface" Color="{StaticResource SM.Color.SelectedSurface}"/>
+    <SolidColorBrush x:Key="SM.Brush.Success" Color="{StaticResource SM.Color.Success}"/>
+    <SolidColorBrush x:Key="SM.Brush.SuccessText" Color="{StaticResource SM.Color.SuccessText}"/>
+    <SolidColorBrush x:Key="SM.Brush.SuccessSurface" Color="{StaticResource SM.Color.SuccessSurface}"/>
+    <SolidColorBrush x:Key="SM.Brush.Warning" Color="{StaticResource SM.Color.Warning}"/>
+    <SolidColorBrush x:Key="SM.Brush.WarningText" Color="{StaticResource SM.Color.WarningText}"/>
+    <SolidColorBrush x:Key="SM.Brush.WarningSurface" Color="{StaticResource SM.Color.WarningSurface}"/>
+    <SolidColorBrush x:Key="SM.Brush.Danger" Color="{StaticResource SM.Color.Danger}"/>
+    <SolidColorBrush x:Key="SM.Brush.DangerText" Color="{StaticResource SM.Color.DangerText}"/>
+    <SolidColorBrush x:Key="SM.Brush.DangerHover" Color="{StaticResource SM.Color.DangerHover}"/>
+    <SolidColorBrush x:Key="SM.Brush.DangerPressed" Color="{StaticResource SM.Color.DangerPressed}"/>
+    <SolidColorBrush x:Key="SM.Brush.DangerSurface" Color="{StaticResource SM.Color.DangerSurface}"/>
+    <SolidColorBrush x:Key="SM.Brush.Adjustment" Color="{StaticResource SM.Color.Adjustment}"/>
+    <SolidColorBrush x:Key="SM.Brush.AdjustmentSurface" Color="{StaticResource SM.Color.AdjustmentSurface}"/>
+    <SolidColorBrush x:Key="SM.Brush.InfoText" Color="{StaticResource SM.Color.InfoText}"/>
+    <SolidColorBrush x:Key="SM.Brush.InfoSurface" Color="{StaticResource SM.Color.InfoSurface}"/>
+    <SolidColorBrush x:Key="SM.Brush.NavigationMuted" Color="{StaticResource SM.Color.NavigationMuted}"/>
+    <SolidColorBrush x:Key="SM.Brush.NavigationHover" Color="{StaticResource SM.Color.NavigationHover}"/>
+</ResourceDictionary>

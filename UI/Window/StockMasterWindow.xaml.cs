@@ -24,8 +24,16 @@ namespace Almacen_Sistema.UI.Window
         public StockMasterWindow(UserAccess accessEnabled)
         {
             InitializeComponent();
+
             var vm = new StockMasterViewModel(accessEnabled);
+
             this.DataContext = vm;
+
+            // UI-01: apertura temporal de la muestra visual.
+            Loaded += (_, _) => new DesignSystemPreviewWindow
+            {
+                Owner = this
+            }.ShowDialog();
         }
     }
 }

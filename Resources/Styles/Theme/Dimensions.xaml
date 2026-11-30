@@ -1,0 +1,28 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+    <sys:Double x:Key="SM.Size.SidebarExpanded">224</sys:Double>
+    <sys:Double x:Key="SM.Size.SidebarCollapsed">64</sys:Double>
+    <sys:Double x:Key="SM.Size.TopBar">60</sys:Double>
+    <sys:Double x:Key="SM.Size.Button">38</sys:Double>
+    <sys:Double x:Key="SM.Size.Field">40</sys:Double>
+    <sys:Double x:Key="SM.Size.TableRow">40</sys:Double>
+    <sys:Double x:Key="SM.Size.TableHeader">40</sys:Double>
+    <sys:Double x:Key="SM.Size.Icon">20</sys:Double>
+    <sys:Double x:Key="SM.Size.IconLarge">24</sys:Double>
+    <sys:Double x:Key="SM.Size.Title">28</sys:Double>
+    <sys:Double x:Key="SM.Size.Section">20</sys:Double>
+    <sys:Double x:Key="SM.Size.Subsection">16</sys:Double>
+    <sys:Double x:Key="SM.Size.Body">14</sys:Double>
+    <sys:Double x:Key="SM.Size.Caption">12</sys:Double>
+
+    <Thickness x:Key="SM.Space.Small">8</Thickness>
+    <Thickness x:Key="SM.Space.Medium">16</Thickness>
+    <Thickness x:Key="SM.Space.Large">24</Thickness>
+    <Thickness x:Key="SM.Space.ControlPadding">12,6</Thickness>
+    <Thickness x:Key="SM.Space.FieldPadding">12,8</Thickness>
+    <Thickness x:Key="SM.Space.CardPadding">16</Thickness>
+
+    <CornerRadius x:Key="SM.Radius.Control">6</CornerRadius>
+    <CornerRadius x:Key="SM.Radius.Panel">8</CornerRadius>
+</ResourceDictionary>

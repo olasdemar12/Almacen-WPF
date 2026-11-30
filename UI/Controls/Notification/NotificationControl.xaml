@@ -1,100 +1,59 @@
-﻿<UserControl x:Class="StockMasterControls.NotificationControl"
-             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
-             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
-             xmlns:local="StockMasterControls"
-             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
-             mc:Ignorable="d"
-             x:Name="Root">
-    <Grid>
-        <Border Background="White"
-                Height="60" Width="auto"
-                CornerRadius="5"
-                HorizontalAlignment="Center"
-                VerticalAlignment="Top">
-            <StackPanel Orientation="Horizontal" VerticalAlignment="Center"
-                        Margin="0,0,10,0">
-                <materialDesign:PackIcon Kind="{Binding Type, ElementName=Root}" Foreground="{Binding ColorIcon, ElementName=Root}"
-                                         Width="35" Height="35" Margin="10,0,5,0"/>
-
-                <TextBlock Foreground="#212121"
-                           Text="{Binding Message, ElementName=Root}"
-                           FontSize="24"
-                           VerticalAlignment="Center"
-                           TextTrimming="CharacterEllipsis"/>
-            </StackPanel>
-        </Border>
-    </Grid>
-    <UserControl.Effect>
-        <DropShadowEffect Color="Black" BlurRadius="45" 
-                          ShadowDepth="5" Opacity="0.5"
-                          Direction="270" RenderingBias="Quality"
-                          />
-    </UserControl.Effect>
-
+<UserControl x:Class="StockMasterControls.NotificationControl" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:md="http://materialdesigninxaml.net/winfx/xaml/themes" x:Name="Root" MaxWidth="460" IsHitTestVisible="False">
     <UserControl.Style>
         <Style TargetType="UserControl">
             <Setter Property="Visibility" Value="Collapsed"/>
-            <Setter Property="Opacity" Value="0"/>
-            <Setter Property="RenderTransformOrigin" Value="0.5, 0.5"/>
-            <Setter Property="RenderTransform">
-                <Setter.Value>
-                    <ScaleTransform ScaleX="0.9" ScaleY="0.9"/>
-                </Setter.Value>
-            </Setter>
-
             <Style.Triggers>
                 <DataTrigger Binding="{Binding ShowNotification, ElementName=Root}" Value="True">
-
+                    <Setter Property="Visibility" Value="Visible"/>
                     <DataTrigger.EnterActions>
-                        <BeginStoryboard>
-                            <Storyboard>
-
-                                <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="Visibility">
-                                    <DiscreteObjectKeyFrame KeyTime="0" Value="{x:Static Visibility.Visible}"/>
-                                </ObjectAnimationUsingKeyFrames>
-
-                                <DoubleAnimation Storyboard.TargetProperty="Opacity" 
-                                                     To="1" Duration="0:0:0.3">
-                                    <DoubleAnimation.EasingFunction>
-                                        <SineEase EasingMode="EaseOut"/>
-                                    </DoubleAnimation.EasingFunction>
-                                </DoubleAnimation>
-
-                                <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)"
-                                                         From="0.9"
-                                                     To="1.0" Duration="0:0:0.4">
-                                    <DoubleAnimation.EasingFunction>
-                                        <CubicEase EasingMode="EaseOut"/>
-                                    </DoubleAnimation.EasingFunction>
-                                </DoubleAnimation>
-
-                                <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)"
-                                                         From="0.9"
-                                                     To="1.0" Duration="0:0:0.4">
-                                    <DoubleAnimation.EasingFunction>
-                                        <CubicEase EasingMode="EaseOut"/>
-                                    </DoubleAnimation.EasingFunction>
-                                </DoubleAnimation>
-
-                            </Storyboard>
-                        </BeginStoryboard>
+                        <BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetProperty="Opacity" From="0" To="1" Duration="0:0:0.18"/></Storyboard></BeginStoryboard>
                     </DataTrigger.EnterActions>
-
-                    <DataTrigger.ExitActions>
-                        <BeginStoryboard>
-                            <Storyboard>
-                                <DoubleAnimation Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:1.0"/>
-                                <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="Visibility">
-                                    <DiscreteObjectKeyFrame KeyTime="0:0:1.0" Value="{x:Static Visibility.Collapsed}"/>
-                                </ObjectAnimationUsingKeyFrames>
-                            </Storyboard>
-                        </BeginStoryboard>
-                    </DataTrigger.ExitActions>
-
                 </DataTrigger>
             </Style.Triggers>
         </Style>
     </UserControl.Style>
+    <Border Padding="14" CornerRadius="8" BorderThickness="1" BorderBrush="{DynamicResource SM.Brush.Divider}" MinWidth="240">
+        <Border.Style>
+            <Style TargetType="Border">
+                <Setter Property="Background" Value="{DynamicResource SM.Brush.Surface}"/>
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding Type, ElementName=Root}" Value="{x:Static md:PackIconKind.CheckCircle}">
+                        <Setter Property="Background" Value="{DynamicResource SM.Brush.SuccessSurface}"/>
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding Type, ElementName=Root}" Value="{x:Static md:PackIconKind.CloseCircle}">
+                        <Setter Property="Background" Value="{DynamicResource SM.Brush.DangerSurface}"/>
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+        </Border.Style>
+        <Border.Effect><DropShadowEffect BlurRadius="16" ShadowDepth="2" Opacity="0.14"/></Border.Effect>
+        <Grid>
+            <Grid.ColumnDefinitions><ColumnDefinition Width="32"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+            <md:PackIcon Kind="{Binding Type, ElementName=Root}" Width="22" Height="22" VerticalAlignment="Top" Margin="0,1,0,0">
+                <md:PackIcon.Style>
+                    <Style TargetType="md:PackIcon">
+                        <Setter Property="Foreground" Value="{Binding ColorIcon, ElementName=Root}"/>
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding Type, ElementName=Root}" Value="{x:Static md:PackIconKind.CheckCircle}"><Setter Property="Foreground" Value="{DynamicResource SM.Brush.SuccessText}"/></DataTrigger>
+                            <DataTrigger Binding="{Binding Type, ElementName=Root}" Value="{x:Static md:PackIconKind.CloseCircle}"><Setter Property="Foreground" Value="{DynamicResource SM.Brush.DangerText}"/></DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </md:PackIcon.Style>
+            </md:PackIcon>
+            <StackPanel Grid.Column="1">
+                <TextBlock Margin="0,0,0,4">
+                    <TextBlock.Style>
+                        <Style TargetType="TextBlock" BasedOn="{StaticResource SM.Text.Label}">
+                            <Setter Property="Text" Value="Notificación"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Type, ElementName=Root}" Value="{x:Static md:PackIconKind.CheckCircle}"><Setter Property="Text" Value="Operación completada"/><Setter Property="Foreground" Value="{DynamicResource SM.Brush.SuccessText}"/></DataTrigger>
+                                <DataTrigger Binding="{Binding Type, ElementName=Root}" Value="{x:Static md:PackIconKind.CloseCircle}"><Setter Property="Text" Value="No se completó la operación"/><Setter Property="Foreground" Value="{DynamicResource SM.Brush.DangerText}"/></DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBlock.Style>
+                </TextBlock>
+                <TextBlock Style="{StaticResource SM.Text.Body}" Text="{Binding Message, ElementName=Root}" TextWrapping="Wrap"/>
+            </StackPanel>
+        </Grid>
+    </Border>
 </UserControl>

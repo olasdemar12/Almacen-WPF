@@ -1,0 +1,53 @@
+<Page x:Class="Almacen_Sistema.UI.Views.LotsView"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="Inventario por lotes">
+ <Grid Margin="20">
+  <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+  <StackPanel Margin="0,0,0,12">
+   <TextBlock Text="Inventario por lotes y caducidades" FontSize="24" FontWeight="SemiBold" TextWrapping="Wrap"/>
+   <TextBlock Text="Consulta las existencias reales y la recomendación FEFO. No se editan saldos desde esta pantalla." TextWrapping="Wrap" Margin="0,4,0,0"/>
+  </StackPanel>
+  <Grid Grid.Row="1">
+   <Grid.ColumnDefinitions><ColumnDefinition Width="2*"/><ColumnDefinition Width="12"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+   <Grid>
+    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+    <StackPanel Margin="0,0,0,8">
+     <TextBlock Text="Buscar producto"/><TextBox Text="{Binding Search, UpdateSourceTrigger=PropertyChanged}" Margin="0,3,0,6"/>
+     <ComboBox ItemsSource="{Binding Products}" SelectedItem="{Binding SelectedProduct, Mode=TwoWay}" DisplayMemberPath="DisplayName" Margin="0,0,0,8"/>
+     <TextBlock Text="{Binding Summary}" TextWrapping="Wrap" FontWeight="SemiBold"/>
+     <TextBlock Text="{Binding Alerts}" TextWrapping="Wrap" Margin="0,5,0,0"/>
+     <TextBlock Text="{Binding Fefo}" TextWrapping="Wrap" Margin="0,5,0,8"/>
+     <Button Content="Actualizar inventario" Command="{Binding RefreshCommand}" HorizontalAlignment="Left"/>
+    </StackPanel>
+    <DataGrid Grid.Row="1" ItemsSource="{Binding Lots}" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" SelectionMode="Single" HorizontalScrollBarVisibility="Auto">
+     <DataGrid.Columns>
+      <DataGridTextColumn Header="Lote" Binding="{Binding LotCode}" Width="Auto"/>
+      <DataGridTextColumn Header="Saldo" Binding="{Binding Quantity, StringFormat={}{0:0.####}}" Width="Auto"/>
+      <DataGridTextColumn Header="Caducidad" Binding="{Binding ExpirationText}" Width="Auto"/>
+      <DataGridTextColumn Header="Estado" Binding="{Binding State}" Width="*"/>
+      <DataGridTextColumn Header="Recepción" Binding="{Binding ReceivedText}" Width="Auto"/>
+      <DataGridTextColumn Header="Observaciones" Binding="{Binding Notes}" Width="Auto"/>
+     </DataGrid.Columns>
+    </DataGrid>
+   </Grid>
+   <ScrollViewer Grid.Column="2" VerticalScrollBarVisibility="Auto">
+    <StackPanel Margin="5,0,8,5" IsEnabled="{Binding CanEdit}">
+     <TextBlock Text="Política de caducidad" FontSize="17" FontWeight="SemiBold" TextWrapping="Wrap"/>
+     <TextBlock Text="Define si el producto seleccionado requiere fecha por lote." TextWrapping="Wrap" Margin="0,6,0,6"/>
+     <Button Content="Requiere caducidad" Command="{Binding RequireExpirationCommand}" Margin="0,0,0,6"/>
+     <Button Content="Sin caducidad" Command="{Binding NoExpirationCommand}" Margin="0,0,0,12"/>
+     <Separator/>
+     <TextBlock Text="Registrar lote" FontSize="17" FontWeight="SemiBold" Margin="0,12,0,4"/>
+     <TextBlock Text="Código de lote *" Margin="0,8,0,2"/><TextBox Text="{Binding LotCode, UpdateSourceTrigger=PropertyChanged}" MaxLength="80"/>
+     <TextBlock Text="Fecha de caducidad" Margin="0,8,0,2"/><DatePicker SelectedDate="{Binding ExpirationDate, Mode=TwoWay}"/>
+     <Button Content="Limpiar fecha" Command="{Binding ClearExpirationCommand}" Margin="0,5,0,0" HorizontalAlignment="Left"/>
+     <TextBlock Text="Observaciones" Margin="0,8,0,2"/><TextBox Text="{Binding Notes, UpdateSourceTrigger=PropertyChanged}" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="55"/>
+     <TextBlock Text="Saldo inicial: 0. La cantidad se incorpora mediante una entrada confirmada." TextWrapping="Wrap" Margin="0,10,0,6"/>
+     <Button Content="Registrar lote" Command="{Binding CreateLotCommand}" HorizontalAlignment="Left"/>
+    </StackPanel>
+   </ScrollViewer>
+  </Grid>
+  <TextBlock Grid.Row="2" Text="{Binding Status}" TextWrapping="Wrap" FontWeight="SemiBold" Margin="0,10,0,0"/>
+ </Grid>
+</Page>

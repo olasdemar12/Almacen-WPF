@@ -26,18 +26,19 @@ namespace Almacen_Sistema.UI.Views
         {
             InitializeComponent();
             //Implementacion del DataContext
+            this.Loaded -= OnLoaded;
             this.Loaded += OnLoaded;
         }
 
         private async void OnLoaded(object sender, RoutedEventArgs e)
         {
             await Task.Yield();
+            await Task.Delay(App.GetTime());
             var ViewModel = Bootstrapper.CreateProductosViewModel();
             this.DataContext = ViewModel;
             ViewModel.IsBusy = true;
             await ViewModel.LoadingProducts();
             ViewModel.IsBusy = false;
-            await Task.Yield();
         }
 
     }

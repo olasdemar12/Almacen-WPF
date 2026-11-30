@@ -5,9 +5,13 @@ using Almacen_Sistema.Services.Category.Contracts;
 using Almacen_Sistema.Services.Category.Implementations;
 using Almacen_Sistema.Services.Data.CategoryDate;
 using Almacen_Sistema.Services.Data.Login;
+using Almacen_Sistema.Services.Data.Movements.TransactionHistory;
 using Almacen_Sistema.Services.Data.ProductDate;
 using Almacen_Sistema.Services.Login.Contracts;
 using Almacen_Sistema.Services.Login.Implementations;
+using Almacen_Sistema.Services.Movements.Contracts;
+using Almacen_Sistema.Services.Movements.General;
+using Almacen_Sistema.Services.Movements.Implementations;
 using Almacen_Sistema.Services.Product.Contracts;
 using Almacen_Sistema.Services.Product.Implementations;
 using System;
@@ -34,7 +38,10 @@ namespace Almacen_Sistema.Composition
 
         public static CategorysManagementVM CreateCategorysManagementVM()
         {
+            //Iniciamos los repositorios
             ICategoryRepository categoryRepository = new CategoryRepository();
+
+            //Creamos un objeto de servicio de categorias y iniciamos con el repositorio
             ICategoryService categoryService = new CategoryService(categoryRepository);
             return new CategorysManagementVM(categoryService);
 
@@ -42,35 +49,75 @@ namespace Almacen_Sistema.Composition
 
         public static ProductViewModel CreateProductosViewModel()
         {
+            //Iniciamos los repositorios
             IProductRepository productRepository = new ProductRepository();
             IProductReadCategoryService productReadCategoryService = new CategoryRepository();
 
+            //Iniciamos el servicio de Productos para la consulta de estos mismo y las categorias guardadas.
             IProductService productService = new ProductService(productRepository,productReadCategoryService);
 
             return new ProductViewModel(productService);
         }
-    }
 
-    public class ServiceResult<T>
-    {
-        public ServiceResult(bool isSuccess, string message)
+        public static MovementsViewModel CreateMovementsViewModel()
         {
-            this.IsSuccess = isSuccess;
-            this.Message = message;
+            IMovementService movementService = new MovementService();
+            return new MovementsViewModel(movementService);
+        }
+    }
+    public class ServiceResult
+    {
+        public ServiceResult()
+        {
+            Message = string.Empty;
         }
 
-        public ServiceResult()
+        public ServiceResult(bool isSuccess, string message)
+        {
+            IsSuccess = isSuccess;
+            Message = message;
+        }
+
+        public bool IsSuccess { get; set; }
+
+        public string Message { get; set; }
+
+        public static ServiceResult Success(string message)
+        {
+            return new ServiceResult(true, message);
+        }
+
+        public static ServiceResult Failure(string message)
+        {
+            return new ServiceResult(false, message);
+        }
+    }
+    public class ServiceResult<T> : ServiceResult
+    {
+        public ServiceResult() : base()
+        {
+        }
+
+        public ServiceResult(bool isSuccess, string message): base(isSuccess, message)
         {
         }
 
         public ServiceResult(bool isSuccess, string message, T? data)
+            : base(isSuccess, message)
         {
-            this.IsSuccess = isSuccess;
-            this.Message = message;
-            this.Data = data;
+            Data = data;
         }
-        public bool IsSuccess { get; set; }
-        public string Message { get; set; }
+
         public T? Data { get; set; }
+
+        public static ServiceResult<T> Success(string message, T data)
+        {
+            return new ServiceResult<T>(true, message, data);
+        }
+
+        public static ServiceResult<T> Failure(string message)
+        {
+            return new ServiceResult<T>(false, message, default);
+        }
     }
 }

@@ -1,4 +1,6 @@
-﻿using System;
+﻿using Almacen_Sistema.Composition;
+using Almacen_Sistema.MVVM.ViewModels.Pages;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -23,6 +25,17 @@ namespace Almacen_Sistema.UI.Views
         public MovimientosView()
         {
             InitializeComponent();
+            this.Loaded -= OnLoaded;
+            this.Loaded += OnLoaded;
+        }
+
+        private async void OnLoaded(object sender, RoutedEventArgs e)
+        {
+            await Task.Yield();
+            await Task.Delay(App.GetTime());
+            var viewModel = Bootstrapper.CreateMovementsViewModel();
+            this.DataContext = viewModel;
+            await viewModel.LoadMovementDates();
         }
     }
 }

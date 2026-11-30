@@ -1,4 +1,5 @@
 ﻿using Almacen_Sistema.BaseDirectory;
+using Almacen_Sistema.Services.Documents;
 using Almacen_Sistema.Services.Product.Contracts;
 using Microsoft.Data.Sqlite;
 using Microsoft.VisualBasic;
@@ -13,7 +14,7 @@ using CategoryModel = MVVM.Models.Category.Category;
 
 namespace Almacen_Sistema.Services.Data.CategoryDate
 {
-    public class CategoryRepository : ICategoryRepository, IProductReadCategoryService
+    public class CategoryRepository : ICategoryRepository, IProductReadCategoryService, ICategorysDocumentFilter
     {
         public CategoryRepository() { }
         public async Task<List<CategoryModel>> GetAllCategory()
@@ -29,7 +30,7 @@ namespace Almacen_Sistema.Services.Data.CategoryDate
                 command.CommandText = @"
 SELECT c.IdCategory,c.CategoryName,COUNT(p.IdCategory) as TotalProduct 
 FROM Categorys as c LEFT JOIN Products as p 
-ON c.IdCategory = p.IdCategory 
+ON c.IdCategory = p.IdCategory AND p.Active = 1
 GROUP BY c.IdCategory, c.CategoryName ORDER BY TotalProduct DESC
 ";
                 using SqliteDataReader reader = await command.ExecuteReaderAsync();

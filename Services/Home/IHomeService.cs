@@ -4,9 +4,10 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Almacen_Sistema.UI.Forms.Category
+namespace Almacen_Sistema.Services.Home
 {
-    public class CategoryFormViewModel
+    public interface IHomeService
     {
+        public Task<decimal> GetValueInventory();
     }
 }

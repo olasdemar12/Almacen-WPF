@@ -9,7 +9,15 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Remove="MVVM\ViewModels\Pages\Movements\**" />
+    <EmbeddedResource Remove="MVVM\ViewModels\Pages\Movements\**" />
+    <None Remove="MVVM\ViewModels\Pages\Movements\**" />
+    <Page Remove="MVVM\ViewModels\Pages\Movements\**" />
+  </ItemGroup>
+
+  <ItemGroup>
     <None Remove="Assets\Panel\Categorys\carpeta.png" />
+    <None Remove="Assets\View\Documents\papel.png" />
     <None Remove="Assets\View\Products\caja.png" />
     <None Remove="Assets\View\Products\quitar-filtro.png" />
     <None Remove="Assets\Window\LoginView\usuario.png" />
@@ -17,10 +25,12 @@
 
 	<ItemGroup>
 		<PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0" />
+		<PackageReference Include="LiveChartsCore.SkiaSharpView.WPF" Version="2.0.4" />
 		<PackageReference Include="MahApps.Metro.IconPacks" Version="6.2.1" />
 		<PackageReference Include="MaterialDesignColors" Version="5.3.0" />
 		<PackageReference Include="MaterialDesignThemes" Version="5.3.0" />
 		<PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.5" />
+		<PackageReference Include="QuestPDF" Version="2026.5.0" />
 	</ItemGroup>
 
   <ItemGroup>
@@ -31,6 +41,9 @@
 
   <ItemGroup>
     <Resource Include="Assets\Panel\Categorys\carpeta.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\View\Documents\papel.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Assets\View\Products\caja.png">

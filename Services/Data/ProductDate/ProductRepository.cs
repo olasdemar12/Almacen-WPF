@@ -1,4 +1,6 @@
 ﻿using Almacen_Sistema.BaseDirectory;
+using Almacen_Sistema.Services.Configuration.FileCSVGenerate;
+using Almacen_Sistema.Services.Documents.ModuleServices.Products;
 using Microsoft.Data.Sqlite;
 using MVVM.Models.Category;
 using MVVM.Models.Product;
@@ -13,7 +15,7 @@ using CategoryModel = MVVM.Models.Category.Category;
 using ProductModel = MVVM.Models.Product.Product;
 namespace Almacen_Sistema.Services.Data.ProductDate
 {
-    public class ProductRepository : IProductRepository
+    public class ProductRepository : IProductRepository, IProductRowsServiceList, IProductDocumentCSV
     {
         public List<ProductModel> GetAllProductsAsync()
         {
@@ -31,11 +33,11 @@ SELECT
     P.TypeSale,
     P.PurchasePrice,
     P.SalePrice,
-    COALESCE(P.IdCategory, 0) AS IdCategory,
+    COALESCE(P.IdCategory, NULL) AS IdCategory,
     COALESCE(C.CategoryName, 'Sin Asignar') AS CategoryName
 FROM Products AS P
 LEFT JOIN Categorys AS C
-    ON P.IdCategory = C.IdCategory;
+    ON P.IdCategory = C.IdCategory WHERE P.Active = 1 ;
 ";
 
             using SqliteDataReader reader = command.ExecuteReader();
@@ -50,7 +52,7 @@ LEFT JOIN Categorys AS C
                     SaleType = reader.GetString(3),
                     PurchasePrice = reader.GetDecimal(4),
                     SalePrice = reader.GetDecimal(5),
-                    IdCategory = reader.GetInt32(6),
+                    IdCategory = reader.IsDBNull(6) ? null : reader.GetInt32(6),
                     CategoryName = reader.GetString(7)
                 });
             }
@@ -112,9 +114,11 @@ BarCode = $BarCode,
 TypeSale = $TypeSale,
 PurchasePrice = $PurchasePrice,
 SalePrice = $SalePrice,
-IdCategory = $IdCategory
+IdCategory = $IdCategory,
+Active = 1
 WHERE IdProduct = $IdProduct
 ";
+                
                 command.Parameters.AddWithValue("$ProductName", product.ProductName);
                 command.Parameters.AddWithValue("$BarCode", product.BarCode);
                 command.Parameters.AddWithValue("$TypeSale", product.SaleType);
@@ -149,7 +153,12 @@ WHERE IdProduct = $IdProduct
                 await connection.OpenAsync();
 
                 using SqliteCommand command = connection.CreateCommand();
-                command.CommandText = @"DELETE FROM Products WHERE IdProduct = $IdProduct";
+                command.CommandText = @"
+UPDATE Products
+SET 
+Active = 0
+WHERE IdProduct = $IdProduct
+";
                 command.Parameters.AddWithValue("$IdProduct", IdProduct);
 
                 int rowsAffects = command.ExecuteNonQuery();
@@ -169,6 +178,82 @@ WHERE IdProduct = $IdProduct
                 }
             }
         }
+
+        List<ProductModel> IProductRowsServiceList.GetAllProductsAsync()
+        {
+            List<ProductModel> products = new List<ProductModel>();
+
+            using SqliteConnection connection = DatabaseManager.Instance.CreateConnection();
+            connection.Open();
+
+            using SqliteCommand command = connection.CreateCommand();
+            command.CommandText = @"
+SELECT 
+    P.IdProduct,
+    P.ProductName,
+    P.BarCode,
+    P.TypeSale,
+    P.PurchasePrice,
+    P.SalePrice,
+    COALESCE(P.IdCategory, NULL) AS IdCategory,
+    COALESCE(C.CategoryName, 'Sin Asignar') AS CategoryName,
+    P.Active
+FROM Products AS P
+LEFT JOIN Categorys AS C
+    ON P.IdCategory = C.IdCategory;
+";
+
+            using SqliteDataReader reader = command.ExecuteReader();
+
+            while (reader.Read())
+            {
+                products.Add(new ProductModel()
+                {
+                    IdProduct = reader.GetInt32(0),
+                    ProductName = reader.GetString(1),
+                    BarCode = reader.GetString(2),
+                    SaleType = reader.GetString(3),
+                    PurchasePrice = reader.GetDecimal(4),
+                    SalePrice = reader.GetDecimal(5),
+                    IdCategory = reader.IsDBNull(6) ? null : reader.GetInt32(6),
+                    CategoryName = reader.GetString(7),
+                    Active = reader.GetInt32(8)
+                });
+            }
+
+            return products;
+        }
+
+        List<ProductModel> IProductDocumentCSV.GetAllProductsAsync()
+        {
+            List<ProductModel> products = new List<ProductModel>();
+
+            using SqliteConnection connection = DatabaseManager.Instance.CreateConnection();
+            connection.Open();
+
+            using SqliteCommand command = connection.CreateCommand();
+            command.CommandText = @"SELECT * FROM Products";
+
+            using SqliteDataReader reader = command.ExecuteReader();
+
+            while (reader.Read())
+            {
+                products.Add(new ProductModel()
+                {
+                    IdProduct = reader.GetInt32(0),
+                    ProductName = reader.GetString(1),
+                    BarCode = reader.GetString(2),
+                    SaleType = reader.GetString(3),
+                    PurchasePrice = reader.GetDecimal(4),
+                    SalePrice = reader.GetDecimal(5),
+                    IdCategory = reader.IsDBNull(6) ? 0 : reader.GetInt32(6),
+                    Active = reader.GetInt32(7)
+                });
+            }
+
+            return products;
+        }
+
 
         //Validar nombre y codigo de barras
         public async Task<ProductRepositoryResult> ValidateProductAsync(ActionRegister action, ProductModel product)
@@ -193,7 +278,7 @@ WHERE IdProduct = $IdProduct
                 await connection.OpenAsync();
 
                 using SqliteCommand command = connection.CreateCommand();
-                command.CommandText = @"SELECT IdProduct FROM Products WHERE ProductName = $ProductName";
+                command.CommandText = @"SELECT IdProduct FROM Products WHERE ProductName = $ProductName AND Active = 1";
                 command.Parameters.AddWithValue("$ProductName", product.ProductName);
                 using SqliteDataReader reader = await command.ExecuteReaderAsync();
                 while (await reader.ReadAsync())
@@ -248,7 +333,7 @@ WHERE IdProduct = $IdProduct
                 await connection.OpenAsync();
 
                 using SqliteCommand command = connection.CreateCommand();
-                command.CommandText = @"SELECT IdProduct FROM Products WHERE BarCode = $BarCode";
+                command.CommandText = @"SELECT IdProduct FROM Products WHERE BarCode = $BarCode AND Active = 1";
                 command.Parameters.AddWithValue("$BarCode", product.BarCode);
                 using SqliteDataReader reader = await command.ExecuteReaderAsync();
                 while (await reader.ReadAsync())

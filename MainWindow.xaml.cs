@@ -1,4 +1,5 @@
 ﻿using Almacen_Sistema.Composition;
+using Almacen_Sistema.MVVM.Models.Login;
 using Almacen_Sistema.MVVM.ViewModels.Login;
 using Almacen_Sistema.UI.Window;
 using MaterialDesignThemes.Wpf;
@@ -24,16 +25,16 @@ namespace Almacen_Sistema
         {
             InitializeComponent();
             var loginViewModel = Bootstrapper.CreateLoginViewModel();
+            this.DataContext = loginViewModel;
             if (loginViewModel.CloseLogin == null)
             {
-                loginViewModel.CloseLogin = new Action(() =>
+                loginViewModel.CloseLogin = new Action<UserAccess>((s) =>
                 {
-                    var stockMaster = new StockMasterWindow();
+                    var stockMaster = new StockMasterWindow(s);
                     stockMaster.Show();
                     this.Close();
                 });
             }
-            this.DataContext = loginViewModel;
         }
     }
 }

@@ -5,18 +5,15 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Almacen_Sistema.UI.Window"
         xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
-        xmlns:vm="clr-namespace:Almacen_Sistema.MVVM.ViewModels.Window"
         xmlns:controls="clr-namespace:StockMasterControls"
+        xmlns:vm="clr-namespace:Almacen_Sistema.MVVM.ViewModels.Window"
+        d:DataContext="{d:DesignInstance Type=vm:StockMasterViewModel,IsDesignTimeCreatable=False}"
         mc:Ignorable="d"
         Title="Stock Master" Height="450" Width="800"
         WindowState="Maximized"
         WindowStyle="ToolWindow"
         ResizeMode="CanResizeWithGrip"
         Topmost="True">
-    <Window.DataContext>
-        <vm:StockMasterViewModel/>
-    </Window.DataContext>
-
     <Grid>
 
         <materialDesign:DialogHost Identifier="DialogsRoot" 

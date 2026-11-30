@@ -34,17 +34,17 @@
                 </DockPanel>
                 <TextBlock Style="{StaticResource SM.Text.Caption}" Text="Completa los datos del producto." Margin="0,0,0,10"/>
             </StackPanel>
-            <ScrollViewer Grid.Row="1" MaxHeight="280" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="0,0,8,0">
-                <StackPanel>
+            <ScrollViewer Grid.Row="1" MaxHeight="280" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="0,0,0,0">
+                <StackPanel Margin="10">
                     <TextBlock Style="{StaticResource SM.Text.Label}" Text="Nombre del producto" Margin="0,0,0,4"/>
                     <TextBox Style="{StaticResource SM.Input.TextBox}" Text="{Binding ProductName, UpdateSourceTrigger=Default, ValidatesOnNotifyDataErrors=True}" md:ValidationAssist.Background="{DynamicResource SM.Brush.Surface}" Margin="0,0,0,12" AutomationProperties.Name="Nombre del producto"/>
-                    <TextBlock Style="{StaticResource SM.Text.Label}" Text="Código de barras" Margin="0,0,0,4"/>
+                    <TextBlock Style="{StaticResource SM.Text.Label}" Text="Código de barras" Margin="0,8,0,4"/>
                     <TextBox Style="{StaticResource SM.Input.TextBox}" Text="{Binding BarCode, UpdateSourceTrigger=Default, ValidatesOnNotifyDataErrors=True}" md:ValidationAssist.Background="{DynamicResource SM.Brush.Surface}" Margin="0,0,0,12" AutomationProperties.Name="Código de barras"/>
-                    <TextBlock Style="{StaticResource SM.Text.Label}" Text="Categoría" Margin="0,0,0,4"/>
+                    <TextBlock Style="{StaticResource SM.Text.Label}" Text="Categoría" Margin="0,8,0,4"/>
                     <ComboBox Style="{StaticResource SM.Catalog.ValidatedComboBox}" ItemsSource="{Binding Categories}" SelectedValue="{Binding IdCategory, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, ValidatesOnNotifyDataErrors=True}" SelectedValuePath="IdCategoria" DisplayMemberPath="NombreCategoria" md:ValidationAssist.Background="{DynamicResource SM.Brush.Surface}" Margin="0,0,0,12" AutomationProperties.Name="Categoría"/>
-                    <TextBlock Style="{StaticResource SM.Text.Label}" Text="Tipo de venta" Margin="0,0,0,4"/>
+                    <TextBlock Style="{StaticResource SM.Text.Label}" Text="Tipo de venta" Margin="0,8,0,4"/>
                     <ComboBox Style="{StaticResource SM.Catalog.ValidatedComboBox}" ItemsSource="{Binding Source={x:Static controls:NotificationServiceControl.Instance}, Path=SaleType}" SelectedValue="{Binding SaleType, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, ValidatesOnNotifyDataErrors=True}" md:ValidationAssist.Background="{DynamicResource SM.Brush.Surface}" Margin="0,0,0,12" AutomationProperties.Name="Tipo de venta"/>
-                    <TextBlock Style="{StaticResource SM.Text.Subsection}" Text="Precios" Margin="0,0,0,6"/>
+                    <TextBlock Style="{StaticResource SM.Text.Subsection}" Text="Precios" Margin="0,8,0,4"/>
                     <controls:TextBoxPrecieControl Hint="Precio de compra" Value="{Binding PurchasePrice, UpdateSourceTrigger=Default, ValidatesOnNotifyDataErrors=True}" Margin="0,0,0,12"/>
                     <controls:TextBoxPrecieControl Hint="Precio de venta" Value="{Binding SalePrice, UpdateSourceTrigger=Default, ValidatesOnNotifyDataErrors=True}" Margin="0,0,0,12"/>
                 </StackPanel>

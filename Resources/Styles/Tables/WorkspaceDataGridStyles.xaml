@@ -60,4 +60,28 @@
         <Setter Property="materialDesign:DataGridAssist.SelectedCellBorderBrush" Value="Transparent"/>
     </Style>
 
+    <Style x:Key="SM.Table.Text"
+       TargetType="{x:Type TextBlock}">
+
+        <Setter Property="TextTrimming"
+            Value="CharacterEllipsis"/>
+
+        <Setter Property="TextWrapping"
+            Value="NoWrap"/>
+
+        <Setter Property="VerticalAlignment"
+            Value="Center"/>
+
+        <Setter Property="ToolTip"
+            Value="{Binding Text,
+            RelativeSource={RelativeSource Self}}"/>
+
+        <Setter Property="ToolTipService.InitialShowDelay"
+            Value="400"/>
+
+        <Setter Property="ToolTipService.ShowDuration"
+            Value="15000"/>
+
+    </Style>
+
 </ResourceDictionary>

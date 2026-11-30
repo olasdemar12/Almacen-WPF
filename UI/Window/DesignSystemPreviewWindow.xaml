@@ -67,10 +67,10 @@
                         </DockPanel>
                         <DataGrid x:Name="SampleGrid" Style="{StaticResource SM.Table.Default}" Height="320" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" SelectionMode="Single" HeadersVisibility="Column">
                             <DataGrid.Columns>
-                                <DataGridTextColumn Header="Producto" Binding="{Binding Product}" Width="3*" MinWidth="140"/>
-                                <DataGridTextColumn Header="Lote" Binding="{Binding Lot}" Width="*" MinWidth="70"/>
-                                <DataGridTextColumn Header="Saldo" Binding="{Binding Quantity}" Width="1.2*" MinWidth="85"/>
-                                <DataGridTextColumn Header="Estado" Binding="{Binding State}" Width="1.6*" MinWidth="105"/>
+                                <DataGridTextColumn Header="Producto" Binding="{Binding Product}" Width="3*" MinWidth="140" ElementStyle="{StaticResource SM.Table.Text}"/>
+                                <DataGridTextColumn Header="Lote" Binding="{Binding Lot}" Width="*" MinWidth="70" ElementStyle="{StaticResource SM.Table.Text}"/>
+                                <DataGridTextColumn Header="Saldo" Binding="{Binding Quantity}" Width="1.2*" MinWidth="85" ElementStyle="{StaticResource SM.Table.Text}"/>
+                                <DataGridTextColumn Header="Estado" Binding="{Binding State}" Width="1.6*" MinWidth="105" ElementStyle="{StaticResource SM.Table.Text}"/>
                             </DataGrid.Columns>
                         </DataGrid>
                         <WrapPanel Margin="0,12,0,0">

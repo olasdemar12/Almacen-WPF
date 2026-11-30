@@ -83,7 +83,7 @@
                                          Text="{Binding Username, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, ValidatesOnNotifyDataErrors=True}"/>
                                 <TextBlock Style="{StaticResource SM.Text.Label}" Text="Contraseña" Margin="0,0,0,6"/>
                                 <PasswordBox x:Name="TxtPassword" Style="{StaticResource SM.Input.PasswordBox}"
-                                             AutomationProperties.Name="Contraseña" Margin="0,0,0,16"
+                                             AutomationProperties.Name="Contraseña" Margin="0,0,0,25"
                                              materialDesign:HintAssist.Hint="Escribe tu contraseña"
                                              materialDesign:HintAssist.IsFloating="False"
                                              materialDesign:ValidationAssist.Background="{DynamicResource SM.Brush.Surface}"

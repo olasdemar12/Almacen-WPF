@@ -23,7 +23,10 @@
                         <StackPanel Width="216" Margin="0,0,8,8">
                             <TextBlock Style="{StaticResource SM.Text.Label}" Text="Buscar producto" Margin="0,0,0,4"/>
                             <Grid>
-                                <TextBox PreviewKeyDown="ProductSearch_KeyDown" Style="{StaticResource SM.Input.Search}" Text="{Binding SearchProduct, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" md:HintAssist.Hint="Nombre o código exacto" AutomationProperties.Name="Buscar producto"/>
+                                <TextBox PreviewKeyDown="ProductSearch_KeyDown" Style="{StaticResource SM.Input.Search}" 
+                                         Text="{Binding SearchProduct, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" 
+                                         md:HintAssist.Hint="Nombre o código exacto" md:HintAssist.HintHorizontalAlignment="Left" md:HintAssist.FloatingHintHorizontalAlignment="Left"
+                                         AutomationProperties.Name="Buscar producto" md:HintAssist.IsFloating="False"/>
                                 <Button Style="{StaticResource SM.Input.SearchButton}" Click="ProductSearch_Click"/>
                             </Grid>
                         </StackPanel>

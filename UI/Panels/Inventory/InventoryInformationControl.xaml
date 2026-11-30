@@ -35,7 +35,23 @@
   <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
    <StackPanel Margin="12">
     <Border Style="{StaticResource SM.Panel.Card}" Margin="0,0,0,10"><StackPanel><TextBlock Style="{StaticResource SM.Text.Section}" Text="{Binding ProductName}"/><TextBlock Style="{StaticResource SM.Text.Caption}" Text="Stock actual" Margin="0,8,0,0"/><TextBlock Style="{StaticResource SM.Text.Title}" Text="{Binding TotalStock}"/><StackPanel Margin="0,0,0,10"><TextBlock Style="{StaticResource SM.Text.Label}" Text="Stock mínimo" Margin="0,0,0,4"/><controls:InputQuantitiesControl Quantity="{Binding MinimumStock, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, ValidatesOnNotifyDataErrors=True, NotifyOnValidationError=True}" Minimum="5" HorizontalAlignment="Stretch"/></StackPanel><TextBlock Style="{StaticResource SM.Text.Caption}" Text="Los cambios válidos del stock mínimo se guardan automáticamente."/></StackPanel></Border>
-    <Border Style="{StaticResource SM.Panel.Card}"><StackPanel><TextBlock Style="{StaticResource SM.Text.Subsection}" Text="Historial del producto" Margin="0,0,0,8"/><Grid Height="180"><DataGrid Style="{StaticResource SM.Table.Default}" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" CanUserDeleteRows="False" SelectionMode="Single" HeadersVisibility="Column" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" EnableRowVirtualization="True" ItemsSource="{Binding TransactionsProductInformation}"><DataGrid.Columns><DataGridTextColumn Header="Fecha" Binding="{Binding RegisterDate, StringFormat={}{0:dd/MM/yyyy}}" Width="*" MinWidth="95"/><DataGridTemplateColumn Header="Movimiento" Width="*" MinWidth="105"><DataGridTemplateColumn.CellTemplate><DataTemplate><Border Style="{StaticResource SM.InventoryDetail.Badge}"><TextBlock Style="{StaticResource SM.InventoryDetail.BadgeText}" Text="{Binding TypeMovement}"/></Border></DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn><DataGridTextColumn Header="Cantidad" Binding="{Binding Amount}" Width="*" MinWidth="85"/></DataGrid.Columns></DataGrid><Border Background="{DynamicResource SM.Brush.Surface}" IsHitTestVisible="False" Margin="1"><Border.Style><Style TargetType="Border"><Setter Property="Visibility" Value="Collapsed"/><Style.Triggers>
+                <Border Style="{StaticResource SM.Panel.Card}">
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource SM.Text.Subsection}" Text="Historial del producto" Margin="0,0,0,8"/>
+                        <Grid Height="180">
+                            <DataGrid Style="{StaticResource SM.Table.Default}" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" CanUserDeleteRows="False" SelectionMode="Single" HeadersVisibility="Column" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" EnableRowVirtualization="True" ItemsSource="{Binding TransactionsProductInformation}">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="Fecha" Binding="{Binding RegisterDate, StringFormat={}{0:dd/MM/yyyy}}" Width="*" MinWidth="95" ElementStyle="{StaticResource SM.Table.Text}"/>
+                                    <DataGridTemplateColumn Header="Movimiento" Width="*" MinWidth="105">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <Border Style="{StaticResource SM.InventoryDetail.Badge}">
+                                                    <TextBlock Style="{StaticResource SM.InventoryDetail.BadgeText}" Text="{Binding TypeMovement}"/>
+                                                </Border>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+                                    <DataGridTextColumn ElementStyle="{StaticResource SM.Table.Text}" Header="Cantidad" Binding="{Binding Amount}" Width="*" MinWidth="85"/></DataGrid.Columns></DataGrid><Border Background="{DynamicResource SM.Brush.Surface}" IsHitTestVisible="False" Margin="1"><Border.Style><Style TargetType="Border"><Setter Property="Visibility" Value="Collapsed"/><Style.Triggers>
                                             <DataTrigger
     Binding="{Binding TransactionsProductInformation.Count}"
     Value="0">

@@ -13,7 +13,7 @@
         </Grid.RowDefinitions>
 
         <TextBox x:Name="Txt" Grid.Row="0"
-                 FontFamily="Segoe UI" FontSize="22" Padding="13"
+                 FontFamily="Segoe UI" FontSize="14" Padding="13"
                  materialDesign:HintAssist.Hint="{Binding Hint, ElementName=Root}"
                  materialDesign:HintAssist.HintPaddingBrush="White"
                  materialDesign:ValidationAssist.Background="White"
@@ -47,7 +47,7 @@
         <TextBlock Grid.Row="1"
                Text="{Binding (Validation.Errors)[0].ErrorContent, ElementName=Root}"
                Foreground="{DynamicResource MaterialDesignValidationErrorBrush}"
-               FontSize="16"
+               FontSize="11"
                Margin="16,4,0,0">
             <TextBlock.Style>
                 <Style TargetType="TextBlock">

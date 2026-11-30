@@ -18,8 +18,8 @@
                 <Grid Grid.Row="2" Height="245">
                     <DataGrid x:Name="CategoriesGrid" Style="{StaticResource SM.Table.Default}" ItemsSource="{Binding Categories}" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single" CanUserAddRows="False" CanUserDeleteRows="False" HeadersVisibility="Column" EnableRowVirtualization="True" ScrollViewer.HorizontalScrollBarVisibility="Auto">
                         <DataGrid.Columns>
-                            <DataGridTextColumn Header="Nombre" Binding="{Binding NombreCategoria}" Width="2*" MinWidth="120"/>
-                            <DataGridTextColumn Header="Productos" Binding="{Binding TotalProductos}" Width="*" MinWidth="90"/>
+                            <DataGridTextColumn Header="Nombre" Binding="{Binding NombreCategoria}" Width="2*" MinWidth="120" ElementStyle="{StaticResource SM.Table.Text}"/>
+                            <DataGridTextColumn Header="Productos" Binding="{Binding TotalProductos}" Width="*" MinWidth="90" ElementStyle="{StaticResource SM.Table.Text}"/>
                             <DataGridTemplateColumn Header="Acciones" Width="112">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>

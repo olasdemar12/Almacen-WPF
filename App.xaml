@@ -23,6 +23,8 @@
                 <ResourceDictionary Source="/Resources/Styles/Tables/WorkspaceDataGridStyles.xaml"/>
                 <ResourceDictionary Source="/Resources/Styles/Panels/PanelStyles.xaml"/>
                 <ResourceDictionary Source="/Resources/Styles/Feedback/StatusStyles.xaml"/>
+                <!-- UI-02: navegación del espacio de trabajo. -->
+                <ResourceDictionary Source="/Resources/Styles/Navigation/NavigationStyles.xaml"/>
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>
     </Application.Resources>

@@ -1,139 +1,125 @@
-﻿<Window x:Class="Almacen_Sistema.UI.Window.StockMasterWindow"
+<Window x:Class="Almacen_Sistema.UI.Window.StockMasterWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:Almacen_Sistema.UI.Window"
         xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
         xmlns:controls="clr-namespace:StockMasterControls"
         xmlns:vm="clr-namespace:Almacen_Sistema.MVVM.ViewModels.Window"
-        d:DataContext="{d:DesignInstance Type=vm:StockMasterViewModel,IsDesignTimeCreatable=False}"
+        d:DataContext="{d:DesignInstance Type=vm:StockMasterViewModel, IsDesignTimeCreatable=False}"
         mc:Ignorable="d"
-        Title="Stock Master" Height="450" Width="800"
-        WindowState="Maximized"
-        WindowStyle="ToolWindow"
-        ResizeMode="CanResizeWithGrip"
-        Topmost="True">
+        Title="Stock Master" Height="800" Width="1280" MinHeight="480" MinWidth="760"
+        WindowState="Maximized" WindowStyle="SingleBorderWindow" ResizeMode="CanResize"
+        Topmost="False" Background="{DynamicResource SM.Brush.Canvas}"
+        FontFamily="{DynamicResource SM.Font.Family}" UseLayoutRounding="True">
     <Grid>
-
-        <materialDesign:DialogHost Identifier="DialogsRoot" 
-                               DialogTheme="Inherit"
-                               OverlayBackground="#99000000"
-                               CloseOnClickAway="False">
+        <!-- Mantener el host global de diálogos y su identificador original. -->
+        <materialDesign:DialogHost Identifier="DialogsRoot" DialogTheme="Inherit"
+                                   OverlayBackground="#99000000" CloseOnClickAway="False">
             <Grid>
-
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="250"/>
+                    <ColumnDefinition Width="Auto"/>
                     <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
-
-                <!-- Menu Lateral para navegacion -->
-                <Border Grid.Column="0" Background="#0F2854"
-                HorizontalAlignment="Stretch"
-                Height="auto" 
-                CornerRadius="0,15,15,0"
-                Margin="0,20,0,0">
-                    <StackPanel HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
-
-                        <!--Titulo de la Lista-->
-                        <TextBlock Text="Módulos"
-                           Margin="10"
-                           Foreground="White"
-                           FontFamily="Segoe UI"
-                           FontSize="25"/>
-                        <!-- Lista de elementos -->
-                        <ListBox
-                    ItemsSource="{Binding MenuItems}"
-                    SelectedItem="{Binding SelectedMenuItem, Mode=TwoWay}">
-
-                            <ListBox.ItemContainerStyle>
-                                <Style TargetType="ListBoxItem" BasedOn="{StaticResource MaterialDesignListBoxItem}">
-                                    <Style.Triggers>
-                                        <Trigger Property="IsMouseOver" Value="True">
-                                            <Setter Property="Background" Value="#4988C4"/>
-                                        </Trigger>
-
-                                        <Trigger Property="IsSelected" Value="True">
-                                            <Setter Property="Background" Value="#4988C4"/>
-                                        </Trigger>
-                                    </Style.Triggers>
-                                </Style>
-                            </ListBox.ItemContainerStyle>
-
-                            <ListBox.ItemTemplate>
-                                <DataTemplate>
-                                    <StackPanel Orientation="Horizontal" Margin="10">
-                                        <materialDesign:PackIcon 
-                                    Kind="{Binding Icon}" 
-                                    Width="35" Height="35"
-                                    Foreground="White"/>
-                                        <TextBlock Text="{Binding Title}"
-                                           Margin="15,0,0,0" VerticalAlignment="Center"
-                                           FontSize="25"
-                                           Foreground="White"/>
-                                    </StackPanel>
-                                </DataTemplate>
-                            </ListBox.ItemTemplate>
+                <Border Grid.Column="0" Style="{StaticResource SM.Navigation.Sidebar}" ClipToBounds="True">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <!-- Identidad de la aplicación; el isotipo permanece en modo compacto. -->
+                        <Border Height="{DynamicResource SM.Size.TopBar}" BorderThickness="0,0,0,1"
+                                BorderBrush="{DynamicResource SM.Brush.NavigationHover}">
+                            <Grid Margin="12,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="40"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Border Width="36" Height="36" CornerRadius="8" HorizontalAlignment="Left"
+                                        VerticalAlignment="Center" Background="{DynamicResource SM.Brush.Primary}">
+                                    <materialDesign:PackIcon Kind="PackageVariantClosed" Width="24" Height="24"
+                                                             HorizontalAlignment="Center" VerticalAlignment="Center"
+                                                             Foreground="{DynamicResource SM.Brush.OnPrimary}"/>
+                                </Border>
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="8,0,0,0">
+                                    <TextBlock Text="Stock Master" FontSize="18" FontWeight="SemiBold"
+                                               Style="{StaticResource SM.Navigation.ExpandedText}"/>
+                                    <TextBlock Text="Modern Workspace" FontSize="11"
+                                               Style="{StaticResource SM.Navigation.ExpandedText}"
+                                               Foreground="{DynamicResource SM.Brush.NavigationMuted}"/>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                        <ListBox x:Name="ModuleNavigation" Grid.Row="1" Margin="0,4,0,8"
+                                 AutomationProperties.Name="Módulos de Stock Master"
+                                 Style="{StaticResource SM.Navigation.List}"
+                                 ItemsSource="{Binding MenuItemsView}"
+                                 SelectedItem="{Binding SelectedMenuItem, Mode=TwoWay}"
+                                 ItemContainerStyle="{StaticResource SM.Navigation.Item}"
+                                 ItemTemplate="{StaticResource SM.Navigation.ItemTemplate}">
+                            <ListBox.GroupStyle>
+                                <GroupStyle ContainerStyle="{StaticResource SM.Navigation.Group}"/>
+                            </ListBox.GroupStyle>
                         </ListBox>
-
-
-                    </StackPanel>
-
+                    </Grid>
                 </Border>
 
-                <!-- Frame y titulo de Pagina -->
-                <Grid Grid.Column="1" Margin="10,20,10,0">
+                <Grid Grid.Column="1" Background="{DynamicResource SM.Brush.Canvas}">
                     <Grid.RowDefinitions>
-                        <RowDefinition Height="80"/>
+                        <RowDefinition Height="Auto"/>
                         <RowDefinition Height="*"/>
                     </Grid.RowDefinitions>
-
-                    <!-- Titulo de la ventana -->
-                    <Border Grid.Row="0" HorizontalAlignment="Stretch"
-                    VerticalAlignment="Stretch" Height="auto"
-                    Background="#1C4D8D"
-                    CornerRadius="10,10,0,0">
-                        <Grid HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
-
-                            <TextBlock Text="{Binding TitlePage}"
-                               VerticalAlignment="Center"
-                               Margin="10,0,0,0"
-                               Foreground="White"
-                               FontFamily="Segoe UI"
-                               FontSize="25"/>
-
-
+                    <Border Grid.Row="0" Height="{DynamicResource SM.Size.TopBar}"
+                            Background="{DynamicResource SM.Brush.Surface}"
+                            BorderBrush="{DynamicResource SM.Brush.Divider}" BorderThickness="0,0,0,1">
+                        <Grid Margin="12,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <Button Grid.Column="0" Style="{StaticResource SM.Navigation.Toggle}"
+                                    Command="{Binding ToggleSidebarCommand}" VerticalAlignment="Center">
+                                <Path Data="M 2,4 L 18,4 M 2,10 L 18,10 M 2,16 L 18,16"
+                                      Stroke="{DynamicResource SM.Brush.Text}" StrokeThickness="2"
+                                      StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+                            </Button>
+                            <TextBlock Grid.Column="1" Text="{Binding TitlePage}" Margin="12,0"
+                                       Style="{StaticResource SM.Text.Section}" TextWrapping="NoWrap"
+                                       TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+                            <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center"
+                                        ToolTip="{Binding CurrentUser.NameUser}">
+                                <Border Width="34" Height="34" CornerRadius="17"
+                                        Background="{DynamicResource SM.Brush.SelectedSurface}" Margin="0,0,8,0">
+                                    <Path Data="M 12,3 A 4,4 0 1 1 12,11 A 4,4 0 1 1 12,3 Z M 4,21 L 4,19 C 4,13 20,13 20,19 L 20,21 Z"
+                                          Fill="{DynamicResource SM.Brush.Primary}" Stretch="Uniform"
+                                          Width="18" Height="18" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                                <StackPanel MaxWidth="180" VerticalAlignment="Center">
+                                    <TextBlock Text="Sesión activa" Style="{StaticResource SM.Text.Caption}" TextWrapping="NoWrap"/>
+                                    <TextBlock Text="{Binding CurrentUser.NameUser}" Style="{StaticResource SM.Text.Label}"
+                                               TextWrapping="NoWrap" TextTrimming="CharacterEllipsis"/>
+                                </StackPanel>
+                            </StackPanel>
                         </Grid>
                     </Border>
-
-                    <!-- Area para mostrar las paginas navegadas -->
-                    <Border Grid.Row="1" Background="White" Width="auto" Height="auto"
-                    HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
-                    Margin="0,0,0,10" CornerRadius="0,0,10,10">
-                        <Border.Effect>
-                            <DropShadowEffect Color="Black" 
-                          Direction="270" 
-                          ShadowDepth="10" 
-                          Opacity="0.3" 
-                          BlurRadius="15" />
-                        </Border.Effect>
-
-                        <!-- Contenedor de vista de Paginas: -->
-                        <Frame Content="{Binding ContentPage}"
-                       NavigationUIVisibility="Hidden"
-                       BorderThickness="0"
-                       />
+                    <!-- El Frame conserva la medida finita y los scrolls propios de las páginas. -->
+                    <Border Grid.Row="1" Margin="12" Background="{DynamicResource SM.Brush.Surface}"
+                            BorderBrush="{DynamicResource SM.Brush.Divider}" BorderThickness="1"
+                            CornerRadius="{DynamicResource SM.Radius.Panel}">
+                        <Frame Content="{Binding ContentPage}" NavigationUIVisibility="Hidden"
+                               BorderThickness="0" HorizontalContentAlignment="Stretch"
+                               VerticalContentAlignment="Stretch"/>
                     </Border>
                 </Grid>
-
             </Grid>
         </materialDesign:DialogHost>
 
-        <!--Notificacion de Acciones-->
-        <controls:NotificationControl HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,20,20,0"
-                                      Type="{Binding Source={x:Static controls:NotificationServiceControl.Instance},  Path=Type}" 
-                                      ColorIcon="{Binding Source={x:Static controls:NotificationServiceControl.Instance}, Path=ColorIcon}" 
-                                      Message="{Binding Source={x:Static controls:NotificationServiceControl.Instance}, Path=Message}" 
+        <!-- Notificaciones globales originales; independientes del módulo activo. -->
+        <controls:NotificationControl HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,68,20,0"
+                                      Type="{Binding Source={x:Static controls:NotificationServiceControl.Instance}, Path=Type}"
+                                      ColorIcon="{Binding Source={x:Static controls:NotificationServiceControl.Instance}, Path=ColorIcon}"
+                                      Message="{Binding Source={x:Static controls:NotificationServiceControl.Instance}, Path=Message}"
                                       ShowNotification="{Binding Source={x:Static controls:NotificationServiceControl.Instance}, Path=IsVisible}"/>
     </Grid>
 </Window>

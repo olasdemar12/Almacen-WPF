@@ -1,27 +1,46 @@
-﻿using MahApps.Metro.IconPacks;
 using MaterialDesignThemes.Wpf;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Controls;
 
 namespace Almacen_Sistema.Resources.Funcionamiento.NavItem
 {
-    public class MenuNavItem
+    // Identificadores internos: no dependen del texto, idioma ni orden visual.
+    public enum ModuleId
     {
-        public string Title { get; set; }
+        Home = 1,
+        Products = 2,
+        Suppliers = 3,
+        Inventory = 4,
+        Lots = 5,
+        Movements = 6,
+        Counts = 7,
+        Orders = 8,
+        Returns = 9,
+        Reports = 10,
+        Documents = 11,
+        Settings = 12
+    }
 
-        public PackIconKind Icon { get; set; }
+    public sealed class MenuNavItem
+    {
+        private readonly Func<Page> _createView;
 
-        public Page TargetView { get; set; }
+        public ModuleId Id { get; }
+        public string Title { get; }
+        public string Group { get; }
+        public PackIconKind Icon { get; }
 
-        public MenuNavItem(string title, PackIconKind icon, Page targetView)
+        public MenuNavItem(ModuleId id, string title, string group,
+            PackIconKind icon, Func<Page> createView)
         {
+            Id = id;
             Title = title;
+            Group = group;
             Icon = icon;
-            TargetView = targetView;
+            _createView = createView ?? throw new ArgumentNullException(nameof(createView));
         }
+
+        // Conserva la política anterior: una vista nueva al cambiar de módulo.
+        public Page CreateView() => _createView();
     }
 }

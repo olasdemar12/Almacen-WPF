@@ -23,7 +23,7 @@ public sealed class SupplierRepository : ISupplierRepository
 
             int version = Convert.ToInt32(command.ExecuteScalar());
 
-            if (version is not (1 or 2))
+            if (version is not (1 or 2 or 3))
             {
                 throw new InvalidOperationException(
                     $"Versión de base de datos no compatible: {version}."

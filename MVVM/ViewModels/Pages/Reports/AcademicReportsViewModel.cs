@@ -15,7 +15,7 @@ public partial class AcademicReportsViewModel : ObservableObject
     private DataTable? _last;
     private string _lastReport="";
     public string[] Reports => AcademicReportService.ReportNames;
-    public string[] MovementKinds {get;}=["Todos","Entrada","Salida","Ajuste","Piso directo"];
+    public string[] MovementKinds {get;}=["Todos","Entrada","Salida","Ajuste","Piso directo","Devolución"];
     [ObservableProperty] private string selectedReport=AcademicReportService.Stock;
     [ObservableProperty] private DateTime? startDate;
     [ObservableProperty] private DateTime? endDate;
@@ -27,7 +27,7 @@ public partial class AcademicReportsViewModel : ObservableObject
     [ObservableProperty] private string status="Selecciona un reporte y pulsa Generar.";
     [ObservableProperty] private string summary="";
     [ObservableProperty] private bool canExport;
-    public bool UsesPeriod => SelectedReport is AcademicReportService.Entries or AcademicReportService.Exits or AcademicReportService.History;
+    public bool UsesPeriod => SelectedReport is AcademicReportService.Entries or AcademicReportService.Exits or AcademicReportService.History or AcademicReportService.RegisteredExpired or AcademicReportService.Returns;
     public bool UsesKind => SelectedReport==AcademicReportService.History;
     public bool UsesDays => SelectedReport==AcademicReportService.Expiring;
     public bool UsesInactive => SelectedReport is AcademicReportService.Stock or AcademicReportService.Expiring or AcademicReportService.Expired;

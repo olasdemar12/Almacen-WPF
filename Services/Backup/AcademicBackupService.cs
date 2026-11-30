@@ -31,8 +31,14 @@ public sealed class AcademicBackupService
     }
     private static void Validate(SqliteConnection c,string expectedSchema)
     {
-        if(Convert.ToInt32(Scalar(c,"PRAGMA user_version;"))!=2 || Schema(c)!=expectedSchema) throw new InvalidOperationException("El respaldo no corresponde al esquema académico actual (versión 2).");
-        using(var cmd=c.CreateCommand())
+        if (Convert.ToInt32(Scalar(c, "PRAGMA user_version;")) != 3
+            || Schema(c) != expectedSchema)
+        {
+            throw new InvalidOperationException(
+                "El respaldo no corresponde al esquema académico actual (versión 3)."
+            );
+        }
+        using (var cmd=c.CreateCommand())
         {
             cmd.CommandText="PRAGMA integrity_check;"; using var r=cmd.ExecuteReader();
             if(!r.Read() || r.GetString(0)!="ok" || r.Read()) throw new InvalidOperationException("El respaldo presenta daños de integridad.");

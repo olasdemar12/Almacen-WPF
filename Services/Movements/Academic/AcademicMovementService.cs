@@ -107,10 +107,13 @@ public sealed class AcademicMovementService
     public List<MovementRow> History()
     {
         using var c=Open(); using var cmd=Command(c,null,"""
-        SELECT t.RegisterDate AS Date,COALESCE(t.Folio,'LEG-'||t.IdMovement) AS Folio,t.TypeMovement AS Kind,p.ProductName,COALESCE(l.LotCode,'Sin lote histórico'),t.Quantity,d.QuantityBefore,d.QuantityAfter,COALESCE(s.SupplierName,'—'),COALESCE(u.UserCredencial,'Sin usuario histórico'),COALESCE(t.Reason,'—'),COALESCE(t.Notes,''),substr(t.RegisterDate,7,4)||'-'||substr(t.RegisterDate,4,2)||'-'||substr(t.RegisterDate,1,2)||substr(t.RegisterDate,11) AS SortDate
+        SELECT t.RegisterDate AS Date,COALESCE(t.Folio,'LEG-'||t.IdMovement) AS Folio,t.TypeMovement AS Kind,p.ProductName,COALESCE(l.LotCode,'Sin lote histórico'),t.Quantity,d.QuantityBefore,d.QuantityAfter,COALESCE(s.SupplierName,'—'),COALESCE(u.UserCredencial,'Sin usuario histórico'),COALESCE(t.Reason,'—'),COALESCE(t.Notes,'')||COALESCE((SELECT ' | Devolución: '||r.Folio FROM SupplierReturns r WHERE r.ExitDetailId=d.IdMovementDetail),''),substr(t.RegisterDate,7,4)||'-'||substr(t.RegisterDate,4,2)||'-'||substr(t.RegisterDate,1,2)||substr(t.RegisterDate,11) AS SortDate
         FROM TransactionHistory t JOIN Products p ON p.IdProduct=t.IdProduct LEFT JOIN MovementDetails d ON d.IdMovement=t.IdMovement LEFT JOIN Lots l ON l.IdLot=d.IdLot LEFT JOIN Suppliers s ON s.IdSupplier=t.IdSupplier LEFT JOIN UserAccess u ON u.IdUserAccess=t.IdUserAccess WHERE t.Confirmed=1
         UNION ALL
         SELECT r.RegisterDate,r.Folio,'Piso directo',p.ProductName,'No aplica',d.Quantity,NULL,NULL,s.SupplierName,u.UserCredencial,COALESCE(r.Notes,''),COALESCE(d.Notes,''),r.RegisterDate FROM Receipts r JOIN ReceiptDetails d ON d.IdReceipt=r.IdReceipt JOIN Products p ON p.IdProduct=d.IdProduct JOIN Suppliers s ON s.IdSupplier=r.IdSupplier JOIN UserAccess u ON u.IdUserAccess=r.IdUserAccess WHERE d.Destination='Piso'
+        UNION ALL
+        SELECT r.RegisterDate,r.Folio,'Devolución',p.ProductName,i.LabelLot,i.Quantity,NULL,NULL,s.SupplierName,u.UserCredencial,i.Reason,'Estado: '||r.State||' | Origen: '||i.Origin||' | '||r.Notes||COALESCE(' | Salida: '||t.Folio,''),r.RegisterDate
+        FROM SupplierReturns r JOIN Incidents i ON i.IdIncident=r.IdIncident JOIN Products p ON p.IdProduct=i.IdProduct JOIN Suppliers s ON s.IdSupplier=i.IdSupplier JOIN UserAccess u ON u.IdUserAccess=r.IdUserAccess LEFT JOIN MovementDetails md ON md.IdMovementDetail=r.ExitDetailId LEFT JOIN TransactionHistory t ON t.IdMovement=md.IdMovement
         ORDER BY SortDate DESC, Folio DESC;
         """);
         using var rd=cmd.ExecuteReader(); var rows=new List<MovementRow>();

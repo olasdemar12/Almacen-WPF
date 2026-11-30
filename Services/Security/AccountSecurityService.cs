@@ -25,8 +25,8 @@ public sealed class AccountSecurityService
     {
         using var c=Open();
         var version=Convert.ToInt32(Scalar(c,null,"PRAGMA user_version;"));
-        if(version==2) return;
-        if(version!=1) throw new InvalidOperationException("Se requiere la migración académica 001 (user_version=1).");
+        if (version is 2 or 3) return;
+        if (version!=1) throw new InvalidOperationException("Se requiere la migración académica 001 (user_version=1).");
         Exec(c,null,"PRAGMA secure_delete=ON;");
         using(var tx=c.BeginTransaction(deferred:false))
         {

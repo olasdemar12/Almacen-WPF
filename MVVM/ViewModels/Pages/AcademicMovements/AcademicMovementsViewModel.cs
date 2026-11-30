@@ -16,7 +16,7 @@ public partial class AcademicMovementsViewModel : ObservableObject
     public string UserName { get; }
     public string[] Kinds { get; } = ["Entrada", "Salida", "Piso"];
     public string[] Reasons { get; } = ["Compra", "Abastecimiento a piso", "Merma", "Daño", "Caducidad", "Otro"];
-    public string[] HistoryKinds { get; } = ["Todos", "Entrada", "Salida", "Ajuste", "Piso directo"];
+    public string[] HistoryKinds { get; } = ["Todos", "Entrada", "Salida", "Ajuste", "Piso directo", "Devolución"];
     [ObservableProperty] private List<MovementProduct> products = new();
     [ObservableProperty] private List<MovementSupplier> suppliers = new();
     [ObservableProperty] private List<MovementLot> lots = new();

@@ -14,7 +14,9 @@ public sealed class AcademicReportService
     public const string Restock = "Reabastecimiento";
     public const string Expiring = "Próximos a caducar";
     public const string Expired = "Lotes caducados (almacén)";
-    public static string[] ReportNames => [Stock, Entries, Exits, History, Restock, Expiring, Expired];
+    public const string RegisteredExpired = "Caducados registrados";
+    public const string Returns = "Devoluciones a proveedores";
+    public static string[] ReportNames => [Stock, Entries, Exits, History, Restock, Expiring, Expired, RegisteredExpired, Returns];
 
     private const string StockSql = """
         SELECT a.ProductName AS Producto,a.TypeSale AS Unidad,a.TotalQuantity AS Existencia,
@@ -50,7 +52,7 @@ public sealed class AcademicReportService
                  COALESCE(l.LotCode,'Sin lote histórico') AS Lote,COALESCE(abs(d.QuantityChange),t.Quantity) AS Cantidad,
                  COALESCE(d.QuantityChange,CASE t.TypeMovement WHEN 'Entrada' THEN t.Quantity WHEN 'Salida' THEN -t.Quantity END) AS Variacion,
                  d.QuantityBefore AS Antes,d.QuantityAfter AS Despues,COALESCE(s.SupplierName,'—') AS Proveedor,
-                 COALESCE(u.UserCredencial,'Sin usuario histórico') AS Usuario,COALESCE(t.Reason,'—') AS Motivo,COALESCE(t.Notes,'') AS Observaciones
+                 COALESCE(u.UserCredencial,'Sin usuario histórico') AS Usuario,COALESCE(t.Reason,'—') AS Motivo,COALESCE(t.Notes,'') || COALESCE((SELECT ' | Devolución: '||r.Folio FROM SupplierReturns r WHERE r.ExitDetailId=d.IdMovementDetail),'') AS Observaciones
           FROM TransactionHistory t JOIN Products p ON p.IdProduct=t.IdProduct
           LEFT JOIN MovementDetails d ON d.IdMovement=t.IdMovement LEFT JOIN Lots l ON l.IdLot=d.IdLot
           LEFT JOIN Suppliers s ON s.IdSupplier=t.IdSupplier LEFT JOIN UserAccess u ON u.IdUserAccess=t.IdUserAccess
@@ -60,6 +62,9 @@ public sealed class AcademicReportService
           FROM Receipts r JOIN ReceiptDetails d ON d.IdReceipt=r.IdReceipt JOIN Products p ON p.IdProduct=d.IdProduct
           JOIN Suppliers s ON s.IdSupplier=r.IdSupplier JOIN UserAccess u ON u.IdUserAccess=r.IdUserAccess
           WHERE d.Destination='Piso'
+          UNION ALL
+          SELECT r.RegisterDate,r.Folio,'Devolución',p.ProductName,p.TypeSale,i.LabelLot,i.Quantity,0,NULL,NULL,s.SupplierName,u.UserCredencial,i.Reason,'Estado: '||r.State||' | Origen: '||i.Origin||' | '||r.Notes||COALESCE(' | Salida: '||t.Folio,'')
+          FROM SupplierReturns r JOIN Incidents i ON i.IdIncident=r.IdIncident JOIN Products p ON p.IdProduct=i.IdProduct JOIN Suppliers s ON s.IdSupplier=i.IdSupplier JOIN UserAccess u ON u.IdUserAccess=r.IdUserAccess LEFT JOIN MovementDetails md ON md.IdMovementDetail=r.ExitDetailId LEFT JOIN TransactionHistory t ON t.IdMovement=md.IdMovement
         )
         SELECT * FROM movements
         WHERE ($kind='Todos' OR Tipo=$kind)
@@ -71,7 +76,7 @@ public sealed class AcademicReportService
     public DataTable Query(string report, DateTime? start, DateTime? end, string kind, string search, int days, bool includeInactive, DateTime today)
     {
         if(days<0 || days>365) throw new ArgumentException("El horizonte debe estar entre 0 y 365 días.");
-        bool historic=report is Entries or Exits or History;
+        bool historic=report is Entries or Exits or History or RegisteredExpired or Returns;
         if(historic && start.HasValue && end.HasValue && start.Value.Date>end.Value.Date) throw new ArgumentException("La fecha inicial no puede superar la final.");
         string Day(DateTime d)=>d.ToString("yyyy-MM-dd",CultureInfo.InvariantCulture);
         using var c=DatabaseManager.Instance.CreateConnection(); c.Open();
@@ -84,6 +89,12 @@ public sealed class AcademicReportService
                 cmd.CommandText=ExpirySql;
                 cmd.Parameters.AddWithValue("$today",Day(today)); cmd.Parameters.AddWithValue("$limit",Day(today.AddDays(days)));
                 cmd.Parameters.AddWithValue("$expired",report==Expired?1:0); cmd.Parameters.AddWithValue("$inactive",includeInactive?1:0); break;
+            case RegisteredExpired: case Returns:
+                cmd.CommandText=report==RegisteredExpired
+                    ? "SELECT Folio,Fecha,Producto,Lote,Cantidad,Proveedor,Origen,Caducidad,Observaciones FROM AcademicExpiredIncidents WHERE ($start IS NULL OR substr(Fecha,1,10)>=$start) AND ($end IS NULL OR substr(Fecha,1,10)<=$end) ORDER BY Fecha DESC;"
+                    : "SELECT Folio,Fecha,Producto,Proveedor,Origen,Lote,Cantidad,Estado,Repuesto,Motivo,FolioSalida,FolioIncidencia,Observaciones FROM AcademicReturns WHERE ($start IS NULL OR substr(Fecha,1,10)>=$start) AND ($end IS NULL OR substr(Fecha,1,10)<=$end) ORDER BY Fecha DESC;";
+                cmd.Parameters.AddWithValue("$start",start.HasValue?(object)Day(start.Value):DBNull.Value);
+                cmd.Parameters.AddWithValue("$end",end.HasValue?(object)Day(end.Value):DBNull.Value); break;
             case Entries: case Exits: case History:
                 cmd.CommandText=HistorySql;
                 cmd.Parameters.AddWithValue("$kind",report==Entries?"Entrada":report==Exits?"Salida":kind);
@@ -94,7 +105,7 @@ public sealed class AcademicReportService
         using var reader=cmd.ExecuteReader();
         // Columnas tipadas de forma explícita: evita inferencias erróneas si el primer valor SQLite es NULL.
         var result=new DataTable();
-        var numeric=new HashSet<string>{"Existencia","Minimo","Faltante","Cantidad","Variacion","Antes","Despues"};
+        var numeric=new HashSet<string>{"Existencia","Minimo","Faltante","Cantidad","Variacion","Antes","Despues","Repuesto"};
         var integers=new HashSet<string>{"Lotes","Dias"};
         for(int i=0;i<reader.FieldCount;i++) { var name=reader.GetName(i); result.Columns.Add(name,numeric.Contains(name)?typeof(decimal):integers.Contains(name)?typeof(long):typeof(string)); }
         var term=search.Trim();

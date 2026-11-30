@@ -49,7 +49,8 @@ namespace Almacen_Sistema.MVVM.ViewModels.Window
                 new MenuNavItem("Lotes",PackIconKind.Warehouse,new LotsView()),
                 new MenuNavItem("Conteos",PackIconKind.Warehouse,new CountsView(accessEnabled)),
                 new MenuNavItem("Reportes",PackIconKind.FileDocumentOutline,new AcademicReportsView()),
-                new MenuNavItem("Pedidos",PackIconKind.PackageVariant,new OrdersView(accessEnabled))
+                new MenuNavItem("Pedidos",PackIconKind.PackageVariant,new OrdersView(accessEnabled)),
+                new MenuNavItem("Devoluciones",PackIconKind.PackageVariant,new ReturnsView(accessEnabled))
         };
 
 
@@ -97,6 +98,9 @@ namespace Almacen_Sistema.MVVM.ViewModels.Window
                         break;
                     case "Pedidos":
                         ContentPage = new OrdersView(this.userAccess);
+                        break;
+                    case "Devoluciones":
+                        ContentPage = new ReturnsView(this.userAccess);
                         break;
                 }
             }
